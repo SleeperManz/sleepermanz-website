@@ -165,7 +165,7 @@ window.SleeperManzHomeConfig = {
   ],
 
   team: [
-    { id: "nal", name: "Nal", role: "Team Lead", avatar: "assets/images/home/003 About Us/nai2.jpg" },
+    { id: "nal", name: "Nai", role: "Team Lead", avatar: "assets/images/home/003 About Us/nai2.jpg" },
     { id: "mel", name: "Mel", role: "Lead Artist", avatar: "assets/images/home/003 About Us/mel.jpg" },
     { id: "dhaf", name: "Dhaf", role: "Programmer", avatar: "assets/images/home/003 About Us/oyek3.jpg" },
     { id: "sav", name: "Sav", role: "Animator", avatar: "assets/images/home/003 About Us/sava.jpg" },
