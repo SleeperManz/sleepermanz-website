@@ -1,0 +1,321 @@
+/*
+  Sleeper Manz Services — content-only stylesheet.
+  Shared shell (glass navbar, hero, typography, CTA, footer, responsive shell)
+  is intentionally inherited from css/portfolio.css, the Portfolio master.
+*/
+:root {
+  --svc-pink: #f04db8;
+  --svc-text: #f5eaf5;
+  --svc-muted: #bbaec4;
+  --svc-line: #76518c;
+}
+
+body.services-page {
+  color: var(--svc-text);
+  background: #17121f;
+}
+
+body.services-page main {
+  width: 100%;
+  padding: 0 0 28px;
+}
+
+/* The hero itself is the Portfolio master component; only the image focal point is page-specific. */
+body.services-page .portfolio-hero .hero-art.has-custom-image {
+  background-position: var(--services-hero-bg-position, center center) !important;
+}
+body.services-page .portfolio-hero .hero-art:not(.has-custom-image) {
+  right: 0;
+}
+
+.section-wrap {
+  width: min(1128px, calc(100% - 48px));
+  margin-inline: auto;
+}
+
+.service-list {
+  padding-top: 30px;
+}
+
+.service-item {
+  margin: 0 0 14px;
+  overflow: hidden;
+  border: 0;
+  border-radius: 5px;
+  background: linear-gradient(180deg, #17121f 0%, #24192f 100%);
+}
+
+.service-heading {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  width: 100%;
+  min-height: 50px;
+  padding: 11px 16px;
+  border: 0;
+  background: transparent;
+  color: var(--svc-text);
+  cursor: pointer;
+  text-align: left;
+  font-family: 'IBM Plex Sans Condensed', sans-serif;
+  font-weight: 700;
+}
+.service-heading:focus-visible {
+  outline: 2px solid var(--svc-pink);
+  outline-offset: -3px;
+}
+.service-number {
+  flex: 0 0 auto;
+  color: var(--svc-text);
+  font-size: 18px;
+}
+.service-name {
+  color: var(--svc-pink);
+  font-size: 21px;
+  line-height: 1.25;
+  letter-spacing: .035em;
+}
+.service-rule {
+  flex: 1 1 auto;
+  height: 1px;
+  margin-left: 8px;
+  background: linear-gradient(90deg, var(--svc-pink), rgba(240,77,184,.16));
+}
+.service-chevron {
+  position: relative;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+}
+.service-chevron::before {
+  position: absolute;
+  top: 5px;
+  left: 6px;
+  width: 7px;
+  height: 7px;
+  border-right: 2px solid var(--svc-pink);
+  border-bottom: 2px solid var(--svc-pink);
+  content: '';
+  transform: rotate(45deg);
+  transition: transform .2s ease, top .2s ease;
+}
+.service-item.is-open .service-chevron::before {
+  top: 8px;
+  transform: rotate(225deg);
+}
+
+.service-content {
+  display: grid;
+  grid-template-columns: minmax(220px, 34%) minmax(0, 1fr);
+  align-items: center;
+  gap: 22px;
+  padding: 0 16px 18px;
+}
+.service-content[hidden] { display: none !important; }
+.service-visual-placeholder {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  height: 180px;
+  overflow: hidden;
+  border: 1px dashed rgba(187,175,196,.48);
+  border-radius: 5px;
+  background: radial-gradient(ellipse at 50% 45%, rgba(166,107,255,.14), transparent 58%), linear-gradient(145deg, #2b2037, #1d1726);
+}
+.service-visual-placeholder.has-image {
+  border: 0;
+  background: transparent;
+}
+.service-managed-image {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+.placeholder-mark {
+  color: rgba(240,77,184,.75);
+  font: 800 28px 'IBM Plex Sans Condensed', sans-serif;
+}
+.placeholder-label {
+  color: var(--svc-muted);
+  font: 600 10px 'Poppins', sans-serif;
+  letter-spacing: .04em;
+}
+.service-copy { width: 100%; min-width: 0; }
+.service-copy p {
+  max-width: 680px;
+  margin: 0 0 10px;
+  color: #e6dce9;
+  font-size: 14px;
+  line-height: 1.7;
+}
+.service-copy h3 {
+  margin: 0 0 7px;
+  color: var(--svc-text);
+  font: 700 14px/1.4 'Poppins', sans-serif;
+  letter-spacing: .04em;
+}
+.service-includes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0,1fr));
+  column-gap: 26px;
+  row-gap: 5px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.service-includes li {
+  position: relative;
+  padding-left: 14px;
+  color: var(--svc-muted);
+  font-size: 14px;
+  line-height: 1.65;
+}
+.service-includes li::before {
+  position: absolute;
+  left: 0;
+  color: var(--svc-pink);
+  content: '•';
+}
+
+.workflow-section {
+  padding: 48px 0 12px;
+}
+.workflow-section .section-heading {
+  display: block;
+  width: 100%;
+  margin: 0 auto 28px;
+  text-align: center;
+}
+.workflow-title-row {
+  display: block;
+  width: 100%;
+  margin: 0 auto;
+  text-align: center;
+}
+.workflow-divider { display: none; }
+.workflow-title {
+  display: block;
+  margin: 0;
+  padding: 0;
+  color: #f5eaf5;
+  font: 700 clamp(42px,5vw,62px)/.98 'IBM Plex Sans Condensed',sans-serif;
+  letter-spacing: .015em;
+  text-align: center;
+  text-transform: uppercase;
+}
+.workflow-description {
+  display: block;
+  max-width: 720px;
+  margin: 9px auto 0;
+  padding: 0;
+  color: #c7bacb;
+  font: 400 15px/1.5 'Poppins',sans-serif;
+  text-align: center;
+}
+.workflow-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0,1fr));
+  gap: 16px;
+}
+.workflow-card {
+  min-height: 155px;
+  padding: 17px 14px 15px;
+  border: 1px solid rgba(166,107,255,.65);
+  border-radius: 5px;
+  background: linear-gradient(145deg, #382541, #24192f 72%);
+  box-shadow: inset 0 0 24px rgba(240,77,184,.07);
+  text-align: center;
+}
+.workflow-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 54px;
+  margin: 0 auto 9px;
+}
+.workflow-icon img {
+  display: block;
+  width: auto;
+  height: 48px;
+  max-width: 72px;
+  object-fit: contain;
+}
+.workflow-card h3 {
+  margin: 0 0 7px;
+  font: 700 15px/1.25 'Poppins',sans-serif;
+  letter-spacing: .015em;
+}
+.workflow-card p {
+  max-width: 230px;
+  margin: 0 auto;
+  color: var(--svc-muted);
+  font: 400 12px/1.45 'Poppins',sans-serif;
+}
+
+/* CTA intentionally inherits the exact Portfolio .site-cta structure and styles. */
+.services-site-cta { margin-bottom: 36px !important; }
+
+@media (max-width: 900px) {
+  .workflow-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .workflow-card h3 { font-size: 13px; }
+  .workflow-card p { font-size: 11px; }
+}
+@media (max-width: 800px) {
+  .section-wrap { width: calc(100% - 36px); }
+  .service-content { grid-template-columns: minmax(0,1fr) minmax(0,1.25fr); gap: 14px; }
+}
+@media (max-width: 560px) {
+  .section-wrap { width: calc(100% - 28px); }
+  .service-list { padding-top: 20px; }
+  .service-heading { min-height: 44px; padding: 10px 11px; gap: 6px; }
+  .service-number { font-size: 15px; }
+  .service-name { font-size: 17px; }
+  .service-content { grid-template-columns: 1fr; gap: 12px; padding: 0 11px 13px; }
+  .service-visual-placeholder { height: 175px; }
+  .service-copy p, .service-includes li { font-size: 13px; }
+  .service-copy h3 { font-size: 13px; }
+  .service-includes { column-gap: 12px; }
+  .workflow-section { padding: 34px 0 25px; }
+  .workflow-section .section-heading { margin-bottom: 22px; }
+  .workflow-title { font-size: clamp(38px,10vw,48px); }
+  .workflow-description { margin-top: 7px; font-size: 13px; }
+  .workflow-grid { gap: 9px; }
+  .workflow-card { min-height: 132px; padding: 14px 9px; }
+  .workflow-icon { height: 46px; margin-bottom: 7px; }
+  .workflow-icon img { height: 40px; max-width: 60px; }
+  .workflow-card h3 { font-size: 12px; }
+  .workflow-card p { font-size: 10px; }
+}
+
+
+/* =========================================================
+   UPDATE #130 — SERVICES HERO DESCRIPTION
+   Match the Portfolio hero subtitle and supporting-copy styles.
+========================================================= */
+body.services-page .portfolio-hero .hero-copy > h2[data-services-hero-lead] {
+  display: block !important;
+  margin: 9px 0 2px !important;
+  color: var(--pf-text, #f5eaf5) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+  line-height: normal !important;
+  letter-spacing: normal !important;
+}
+
+body.services-page .portfolio-hero .hero-copy > p[data-services-hero-description] {
+  display: block !important;
+  margin: 0 !important;
+  color: var(--pf-muted, #c7bacb) !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: normal !important;
+  letter-spacing: normal !important;
+}

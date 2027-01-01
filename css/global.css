@@ -1,0 +1,949 @@
+/* Sleeper Manz — GLOBAL COMPONENTS
+   Single source of truth for the shared header, navigation and footer. */
+:root {
+  --sm-bg:#17121f;
+  --sm-pink:#f04db8;
+  --sm-text:#f5eaf5;
+  --sm-muted:#bbaec4;
+  --sm-border:#51465c;
+}
+header {
+  /* Shared glass header: overlays the first visual section on every page. */
+  position:absolute !important;
+  top:0 !important;
+  left:0 !important;
+  right:0 !important;
+  z-index:100 !important;
+  display:block !important;
+  width:100% !important;
+  height:82px !important;
+  min-height:82px !important;
+  margin:0 !important;
+  padding:0 !important;
+  background:rgba(23,18,31,.34) !important;
+  background-color:rgba(23,18,31,.34) !important;
+  -webkit-backdrop-filter:blur(20px) saturate(145%) !important;
+  backdrop-filter:blur(20px) saturate(145%) !important;
+  border:0 !important;
+  border-bottom:1px solid rgba(245,234,245,.16) !important;
+  box-shadow:0 6px 24px rgba(0,0,0,.08) !important;
+}
+header .wrap.nav {
+  width:min(1200px,calc(100% - 44px)) !important;
+  max-width:1200px !important;
+  height:100% !important;
+  margin:0 auto !important;
+  padding:0 !important;
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:24px !important;
+}
+header .brand {
+  display:flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  gap:9px !important;
+  color:var(--sm-text) !important;
+  font-family:'IBM Plex Sans Condensed',sans-serif !important;
+  font-size:13px !important;
+  font-weight:900 !important;
+  line-height:.9 !important;
+  letter-spacing:-.04em !important;
+  text-decoration:none !important;
+}
+header .brand-mark-svg {
+  display:inline-flex !important;
+  flex:0 0 38px !important;
+  width:38px !important;
+  height:54px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+header .brand-mark-svg svg {
+  display:block !important;
+  width:100% !important;
+  height:100% !important;
+  max-width:100% !important;
+  max-height:100% !important;
+}
+header .links {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:clamp(24px,3vw,48px) !important;
+  margin:0 !important;
+  padding:0 !important;
+  font-family:'Poppins',sans-serif !important;
+  font-size:12px !important;
+  font-weight:500 !important;
+  line-height:1 !important;
+  text-transform:uppercase !important;
+}
+header .links a,
+header .links a:link,
+header .links a:visited,
+header .links a:hover,
+header .links a:focus,
+header .links a:active {
+  display:inline-flex !important;
+  min-height:36px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  padding:0 !important;
+  border:0 !important;
+  border-radius:0 !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:var(--sm-text) !important;
+  font:500 12px/1 'Poppins',sans-serif !important;
+  text-decoration:none !important;
+  text-decoration-line:none !important;
+  text-shadow:none !important;
+  transition:color .18s ease !important;
+}
+header .links a:hover,
+header .links a.active,
+header .links a[aria-current="page"] {
+  color:var(--sm-pink) !important;
+}
+header .links a.contact,
+header .links a.contact:link,
+header .links a.contact:visited {
+  min-height:36px !important;
+  padding:0 15px !important;
+  border:1px solid var(--sm-pink) !important;
+  border-radius:5px !important;
+  color:var(--sm-pink) !important;
+}
+header .links a.contact:hover {
+  background:rgba(240,77,184,.1) !important;
+}
+header .toggle {
+  display:none !important;
+  border:1px solid var(--sm-border) !important;
+  border-radius:5px !important;
+  background:transparent !important;
+  color:var(--sm-text) !important;
+  cursor:pointer !important;
+}
+footer {
+  width:100% !important;
+  margin:0 !important;
+  padding:22px 0 20px !important;
+  border:0 !important;
+  border-top:1px solid rgba(240,77,184,.32) !important;
+  background:transparent !important;
+}
+footer .wrap {
+  width:min(1200px,calc(100% - 44px)) !important;
+  max-width:1200px !important;
+  margin:0 auto !important;
+  padding:0 !important;
+}
+footer .foot {
+  display:flex !important;
+  flex-direction:row !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:20px !important;
+}
+footer .brand {
+  display:flex !important;
+  flex:0 0 auto !important;
+  align-items:center !important;
+  gap:9px !important;
+  color:var(--sm-text) !important;
+  font:900 13px/.9 'IBM Plex Sans Condensed',sans-serif !important;
+  letter-spacing:-.04em !important;
+  text-decoration:none !important;
+}
+footer .brand-mark-svg {
+  display:inline-flex !important;
+  flex:0 0 38px !important;
+  width:38px !important;
+  height:44px !important;
+  align-items:center !important;
+  justify-content:center !important;
+  overflow:hidden !important;
+}
+footer .brand-mark-svg svg { width:100% !important; height:100% !important; }
+footer .footlinks {
+  display:flex !important;
+  flex-wrap:wrap !important;
+  align-items:center !important;
+  justify-content:flex-end !important;
+  gap:22px !important;
+  color:var(--sm-muted) !important;
+  font:500 11px/1.4 'Poppins',sans-serif !important;
+  text-transform:uppercase !important;
+}
+footer .footlinks a,
+footer .footlinks a:link,
+footer .footlinks a:visited {
+  color:var(--sm-text) !important;
+  text-decoration:none !important;
+  font:500 11px/1.4 'Poppins',sans-serif !important;
+  transition:color .18s ease !important;
+}
+footer .footlinks a:hover { color:var(--sm-pink) !important; }
+footer .copyright {
+  margin-top:14px !important;
+  color:#8f8197 !important;
+  text-align:center !important;
+  font:400 10px/1.5 'Poppins',sans-serif !important;
+}
+@media(max-width:760px) {
+  header { height:68px !important; min-height:68px !important; }
+  header .wrap.nav { width:calc(100% - 36px) !important; }
+  header .brand-mark-svg { width:34px !important; flex-basis:34px !important; height:46px !important; }
+  header .toggle { display:block !important; padding:7px 10px !important; }
+  header .links {
+    display:none !important;
+    position:absolute !important;
+    top:100% !important;
+    left:0 !important;
+    right:0 !important;
+    padding:16px 18px 20px !important;
+    flex-direction:column !important;
+    align-items:stretch !important;
+    gap:8px !important;
+    background:rgba(23,18,31,.88) !important;
+    -webkit-backdrop-filter:blur(18px) saturate(140%) !important;
+    backdrop-filter:blur(18px) saturate(140%) !important;
+    border-top:1px solid rgba(81,70,92,.45) !important;
+  }
+  header .links.open { display:flex !important; }
+  header .links a { justify-content:center !important; min-height:38px !important; }
+  header .links a.contact { align-self:center !important; padding:0 18px !important; }
+  footer .foot { flex-direction:column !important; align-items:flex-start !important; gap:18px !important; }
+  footer .footlinks { justify-content:flex-start !important; gap:14px 18px !important; }
+}
+
+
+/* UPDATE #44 — footer layout aligned to the approved reference */
+footer {
+  padding: 46px 0 25px !important;
+  border-top: 0 !important;
+  background: #21182b !important;
+}
+footer .wrap {
+  width: min(1400px, calc(100% - 112px)) !important;
+  max-width: 1400px !important;
+}
+footer .foot {
+  min-height: 88px !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 32px !important;
+}
+footer .brand {
+  gap: 10px !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 25px !important;
+  font-weight: 700 !important;
+  line-height: 1.02 !important;
+  letter-spacing: -.035em !important;
+}
+footer .brand-mark-svg {
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 88px !important;
+}
+footer .brand-mark-svg svg {
+  width: 100% !important;
+  height: 100% !important;
+  filter: grayscale(1) brightness(0) invert(1) !important;
+}
+footer .footlinks {
+  padding-top: 5px !important;
+  gap: clamp(22px, 2.6vw, 38px) !important;
+  color: #f5eaf5 !important;
+  font-size: 15px !important;
+  line-height: 1.4 !important;
+}
+footer .footlinks a,
+footer .footlinks a:link,
+footer .footlinks a:visited {
+  color: #f5eaf5 !important;
+  font: 400 15px/1.4 'Poppins', sans-serif !important;
+  text-transform: uppercase !important;
+}
+footer .footlinks a:hover { color: #f04db8 !important; }
+footer .copyright {
+  margin-top: 24px !important;
+  padding-top: 18px !important;
+  border-top: 1px solid rgba(245,234,245,.42) !important;
+  color: #d8cfdd !important;
+  text-align: center !important;
+  font: 400 11px/1.5 'Poppins', sans-serif !important;
+}
+@media(max-width:760px) {
+  footer { padding: 32px 0 22px !important; }
+  footer .wrap { width: calc(100% - 40px) !important; }
+  footer .foot {
+    min-height: 0 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 22px !important;
+  }
+  footer .brand { font-size: 21px !important; }
+  footer .brand-mark-svg {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    height: 72px !important;
+  }
+  footer .footlinks {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 14px 22px !important;
+    padding-top: 0 !important;
+  }
+  footer .footlinks a,
+  footer .footlinks a:link,
+  footer .footlinks a:visited {
+    font-size: 12px !important;
+  }
+  footer .copyright {
+    margin-top: 20px !important;
+    padding-top: 15px !important;
+  }
+}
+
+
+/* UPDATE #45 — enforce exactly one divider above footer copyright on every page */
+footer .foot {
+  border-bottom: 0 !important;
+  padding-bottom: 0 !important;
+}
+footer .copyright {
+  border-top: 1px solid rgba(245,234,245,.42) !important;
+}
+
+
+/* UPDATE #50 — shared CTA component for Portfolio and Services */
+.site-cta {
+  box-sizing: border-box !important;
+  width: auto !important;
+  min-height: 174px !important;
+  margin: 10px max(5.2vw, 24px) 36px !important;
+  padding: 18px 24px !important;
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) auto !important;
+  align-items: center !important;
+  gap: 18px !important;
+  border: 1px solid rgba(166,107,255,.72) !important;
+  border-radius: 5px !important;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(240,77,184,.16), transparent 36%),
+    linear-gradient(110deg, #2c2038, #21172b) !important;
+  overflow: hidden !important;
+}
+.site-cta .cta-visual-placeholder {
+  box-sizing: border-box !important;
+  width: 100% !important;
+  height: 135px !important;
+  align-self: center !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px dashed rgba(187,175,196,.42) !important;
+  border-radius: 5px !important;
+  background:
+    radial-gradient(ellipse at 50% 50%, rgba(240,77,184,.18), transparent 62%),
+    linear-gradient(145deg, #30213b, #21172b) !important;
+}
+.site-cta .cta-placeholder-mark {
+  width: 54px !important;
+  height: 54px !important;
+  display: grid !important;
+  place-items: center !important;
+  border: 1px solid rgba(245,234,245,.58) !important;
+  border-radius: 7px !important;
+  color: #f5eaf5 !important;
+  font: 700 20px 'IBM Plex Sans Condensed', sans-serif !important;
+  transform: rotate(-7deg);
+}
+.site-cta .cta-copy { min-width: 0 !important; }
+.site-cta .cta-copy h2 {
+  margin: 0 !important;
+  color: #f5eaf5 !important;
+  font: 800 clamp(26px, 3vw, 40px)/.92 'IBM Plex Sans Condensed', sans-serif !important;
+}
+.site-cta .cta-copy h2 span { color: #f04db8 !important; }
+.site-cta .cta-copy p {
+  margin: 8px 0 0 !important;
+  color: #bbaec4 !important;
+  font: 400 11px/1.5 'Poppins', sans-serif !important;
+}
+.site-cta .cta-button {
+  box-sizing: border-box !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 16px !important;
+  min-height: 44px !important;
+  padding: 12px 18px !important;
+  border: 0 !important;
+  border-radius: 5px !important;
+  background: #f04db8 !important;
+  color: #fff !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+  font: 700 12px 'Poppins', sans-serif !important;
+  transition: transform .18s ease, filter .18s ease !important;
+}
+.site-cta .cta-button:hover { transform: translateY(-2px); filter: brightness(1.08); }
+.site-cta .cta-button span { font-size: 24px !important; line-height: 12px !important; }
+
+@media (max-width: 800px) {
+  .site-cta {
+    grid-template-columns: 160px minmax(0,1fr) auto !important;
+    gap: 14px !important;
+    padding: 16px !important;
+  }
+  .site-cta .cta-visual-placeholder { height: 120px !important; }
+}
+@media (max-width: 560px) {
+  .site-cta {
+    min-height: 0 !important;
+    margin: 10px 14px 28px !important;
+    padding: 16px !important;
+    grid-template-columns: 1fr !important;
+    gap: 14px !important;
+    text-align: left !important;
+  }
+  .site-cta .cta-visual-placeholder { height: 105px !important; }
+  .site-cta .cta-copy h2 { font-size: 30px !important; }
+  .site-cta .cta-button { justify-self: start !important; }
+}
+
+
+/* UPDATE #51 — align CTA outer spacing with the site's Home content gutter
+   and make the Start a Project button padding explicit on both pages. */
+.site-cta {
+  width: min(1200px, calc(100% - 48px)) !important;
+  max-width: 1200px !important;
+  margin: 10px auto 36px !important;
+  padding: 18px 24px !important;
+}
+.site-cta .cta-button {
+  padding: 12px 20px !important;
+  min-height: 44px !important;
+  line-height: 1.2 !important;
+}
+@media (max-width: 560px) {
+  .site-cta {
+    width: calc(100% - 28px) !important;
+    margin: 10px auto 28px !important;
+    padding: 16px !important;
+  }
+  .site-cta .cta-button {
+    padding: 10px 16px !important;
+  }
+}
+
+
+/* UPDATE #52 — one shared horizontal content grid across every page.
+   Header brand and Contact define the left/right alignment anchors. */
+:root {
+  --site-content-width: 1128px;
+  --site-content-gutter: 24px;
+}
+header .wrap.nav,
+footer .wrap,
+.wrap,
+.portfolio-content,
+.services-hero-content,
+.section-wrap,
+.site-cta {
+  box-sizing: border-box !important;
+  width: min(var(--site-content-width), calc(100% - (var(--site-content-gutter) * 2))) !important;
+  max-width: var(--site-content-width) !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+header .wrap.nav,
+footer .wrap,
+.wrap {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.portfolio-content {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.services-hero-content {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.site-cta {
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 760px) {
+  :root { --site-content-gutter: 18px; }
+}
+@media (max-width: 560px) {
+  :root { --site-content-gutter: 14px; }
+}
+
+
+/* UPDATE #55 — Contact footer stays anchored to the viewport bottom. */
+body.contact-page > footer {
+  flex-shrink: 0 !important;
+}
+
+
+/* UPDATE #55 — Contact footer closes the page without a trailing blank strip. */
+body.contact-page > footer {
+  margin-bottom: 0 !important;
+}
+
+
+/* UPDATE #66 — final shared navigation and typography normalization. */
+html body {
+  font-family: 'Poppins', sans-serif;
+}
+html body header {
+  height: 76px !important;
+  min-height: 76px !important;
+  padding: 0 !important;
+  display: block !important;
+  flex-direction: initial !important;
+  align-items: initial !important;
+}
+html body header .wrap.nav {
+  width: min(1200px, calc(100% - 44px)) !important;
+  max-width: 1200px !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+}
+html body header .brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  gap: 9px !important;
+  font-family: 'IBM Plex Sans Condensed', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: .9 !important;
+  letter-spacing: -.04em !important;
+}
+html body header .brand-mark-svg {
+  display: inline-flex !important;
+  flex: 0 0 38px !important;
+  width: 38px !important;
+  height: 54px !important;
+}
+html body header .links {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: clamp(24px, 3vw, 48px) !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+html body header .links a,
+html body header .links a:link,
+html body header .links a:visited,
+html body header .links a:hover,
+html body header .links a:focus,
+html body header .links a:active {
+  min-height: 36px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  color: var(--sm-text) !important;
+  font: 500 12px/1 'Poppins', sans-serif !important;
+  text-decoration: none !important;
+  box-shadow: none !important;
+}
+html body header .links a:hover,
+html body header .links a.active,
+html body header .links a[aria-current="page"] {
+  color: var(--sm-pink) !important;
+}
+html body header .links a.contact,
+html body header .links a.contact:link,
+html body header .links a.contact:visited,
+html body header .links a.contact:hover {
+  min-height: 36px !important;
+  padding: 0 15px !important;
+  border: 1px solid var(--sm-pink) !important;
+  border-radius: 5px !important;
+  color: var(--sm-pink) !important;
+}
+html body header .links a.contact:hover {
+  background: rgba(240,77,184,.1) !important;
+}
+html body header .toggle {
+  display: none !important;
+  font: 500 20px/1 'Poppins', sans-serif !important;
+}
+@media (max-width: 760px) {
+  html body header {
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+  html body header .wrap.nav {
+    width: calc(100% - 36px) !important;
+  }
+  html body header .brand-mark-svg {
+    width: 34px !important;
+    flex-basis: 34px !important;
+    height: 46px !important;
+  }
+  html body header .toggle {
+    display: block !important;
+    padding: 7px 10px !important;
+  }
+  html body header .links {
+    display: none !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    padding: 16px 18px 20px !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 8px !important;
+    background: rgba(23,17,31,.98) !important;
+    border-top: 1px solid rgba(81,70,92,.45) !important;
+  }
+  html body header .links.open { display: flex !important; }
+  html body header .links a { justify-content: center !important; min-height: 38px !important; }
+  html body header .links a.contact { align-self: center !important; padding: 0 18px !important; }
+}
+
+
+/* UPDATE #76 — Global typography standard
+   Titles/headings: IBM Plex Sans Condensed
+   Subtitles: Poppins Bold
+   Body/UI text: Poppins
+*/
+:root {
+  --font-display: 'IBM Plex Sans Condensed', sans-serif;
+  --font-subtitle: 'Poppins', sans-serif;
+  --font-body: 'Poppins', sans-serif;
+}
+html, body, button, input, textarea, select, option,
+p, li, a, label, small, strong, em, span, div {
+  font-family: var(--font-body);
+}
+h1, h2, h3, h4, h5, h6,
+.page-title, .section-title, .service-name,
+.project-caption h3, .modal-copy h2, .cta-copy h2,
+.brand-name {
+  font-family: var(--font-display) !important;
+}
+.subtitle, .page-subtitle, .section-subtitle,
+.hero-lead, .hero-subtitle, .lead,
+.section-heading p, .cta-copy p {
+  font-family: var(--font-subtitle) !important;
+  font-weight: 700 !important;
+}
+
+
+/* UPDATE #77 — Typography rules with explicit priority across all pages */
+/* Base: every text-bearing element uses Poppins. */
+html body,
+html body *,
+html body button,
+html body input,
+html body textarea,
+html body select {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Display titles: IBM Plex Sans Condensed. */
+html body h1,
+html body h2,
+html body h3,
+html body h4,
+html body h5,
+html body h6,
+html body .page-title,
+html body .section-title,
+html body .service-name,
+html body .project-caption h3,
+html body .modal-copy h2,
+html body .cta-copy h2,
+html body .heading h2,
+html body .hero h1,
+html body .special h3,
+html body .game h3,
+html body .caption h3,
+html body .tools h3,
+html body .about h2,
+html body .workflow-title,
+html body .workflow-card h3,
+html body .service-copy h3 {
+  font-family: 'IBM Plex Sans Condensed', sans-serif !important;
+}
+
+/* Subtitles and lead statements: Poppins Bold. */
+html body .portfolio-hero h2,
+html body .services-hero h2,
+html body .contact-intro h2,
+html body .hero-subtitle,
+html body .page-subtitle,
+html body .section-subtitle,
+html body .subtitle,
+html body .lead,
+html body .form-intro,
+html body .portfolio-hero .hero-copy > h2 {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 700 !important;
+}
+
+/* Keep body copy regular Poppins, including descriptions and metadata. */
+html body p,
+html body li,
+html body small,
+html body .intro,
+html body .caption p,
+html body .game-info p,
+html body .service-copy p,
+html body .service-copy li,
+html body .workflow-card p,
+html body .modal-meta,
+html body .modal-description {
+  font-family: 'Poppins', sans-serif !important;
+  font-weight: 400;
+}
+
+
+/* UPDATE #79 — Shared hero component: Portfolio + Services.
+   Both pages use .portfolio-hero markup and must share identical typography,
+   spacing, alignment, divider, and responsive behavior. */
+.portfolio-hero {
+  position: relative !important;
+  box-sizing: border-box !important;
+}
+.portfolio-hero .hero-copy {
+  box-sizing: border-box !important;
+  width: min(1128px, calc(100% - 48px)) !important;
+  max-width: 1128px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+.portfolio-hero .eyebrow {
+  display: block !important;
+  margin: 0 0 5px !important;
+  padding: 0 !important;
+  color: #f5eaf5 !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-style: normal !important;
+  font-weight: 400 !important;
+  line-height: 1.4 !important;
+  letter-spacing: .06em !important;
+  text-transform: uppercase !important;
+}
+.portfolio-hero .eyebrow span {
+  display: inline !important;
+  width: auto !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  color: #f04db8 !important;
+  background: none !important;
+  border: 0 !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: inherit !important;
+  font-style: normal !important;
+  font-weight: 800 !important;
+  line-height: inherit !important;
+  letter-spacing: inherit !important;
+  transform: none !important;
+}
+.portfolio-hero .hero-copy > h1 {
+  font-family: 'IBM Plex Sans Condensed', sans-serif !important;
+  font-weight: 700 !important;
+}
+.portfolio-hero .hero-copy > h2 {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 15px !important;
+  font-weight: 700 !important;
+}
+.portfolio-hero .hero-copy > p:last-child {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.55 !important;
+  letter-spacing: normal !important;
+}
+.portfolio-hero .hero-art {
+  font-family: 'Poppins', sans-serif !important;
+}
+
+/* Match hero gutters on tablet and mobile for both pages. */
+@media (max-width: 768px) {
+  .portfolio-hero .hero-copy {
+    width: calc(100% - 36px) !important;
+  }
+}
+@media (max-width: 480px) {
+  .portfolio-hero .hero-copy {
+    width: calc(100% - 28px) !important;
+  }
+}
+
+
+/* UPDATE #82 — Restore and protect the shared Home footer */
+html body > footer{
+  display:block !important;
+  visibility:visible !important;
+  opacity:1 !important;
+  position:relative !important;
+  inset:auto !important;
+  z-index:2 !important;
+  width:100% !important;
+  min-height:140px !important;
+  height:auto !important;
+  max-height:none !important;
+  overflow:visible !important;
+  flex:0 0 auto !important;
+  clear:both !important;
+}
+html body > footer .wrap,
+html body > footer .foot,
+html body > footer .copyright{
+  visibility:visible !important;
+  opacity:1 !important;
+}
+
+
+/* UPDATE #83 — Shared footer layout: approved reference */
+html body > footer {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  height: auto !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 50px 0 22px !important;
+  overflow: visible !important;
+  flex: 0 0 auto !important;
+  clear: both !important;
+  background: #21182b !important;
+  border: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+html body > footer > .wrap {
+  width: min(1128px, calc(100% - 48px)) !important;
+  max-width: 1128px !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+}
+html body > footer .foot {
+  display: flex !important;
+  min-height: 88px !important;
+  height: auto !important;
+  flex-direction: row !important;
+  align-items: flex-start !important;
+  justify-content: space-between !important;
+  gap: 28px !important;
+  padding: 0 0 30px !important;
+  margin: 0 !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(245,234,245,.42) !important;
+  text-align: left !important;
+}
+html body > footer .brand {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  color: #fff !important;
+  font: 800 23px/1 'IBM Plex Sans Condensed', sans-serif !important;
+  letter-spacing: -.035em !important;
+  text-decoration: none !important;
+}
+html body > footer .brand-mark-svg {
+  display: inline-flex !important;
+  flex: 0 0 48px !important;
+  width: 48px !important;
+  height: 78px !important;
+  align-items: center !important;
+  justify-content: center !important;
+  overflow: hidden !important;
+}
+html body > footer .brand-mark-svg svg {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  filter: grayscale(1) brightness(0) invert(1) !important;
+}
+html body > footer .footlinks {
+  display: flex !important;
+  width: auto !important;
+  flex: 0 1 auto !important;
+  flex-wrap: wrap !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 22px 38px !important;
+  padding: 4px 0 0 !important;
+  margin: 0 !important;
+  color: #f5eaf5 !important;
+  font: 400 14px/1.5 'Poppins', sans-serif !important;
+  text-transform: uppercase !important;
+}
+html body > footer .footlinks a,
+html body > footer .footlinks a:link,
+html body > footer .footlinks a:visited {
+  color: #f5eaf5 !important;
+  font: 400 14px/1.5 'Poppins', sans-serif !important;
+  text-decoration: none !important;
+}
+html body > footer .footlinks a:hover { color: #f04db8 !important; }
+html body > footer .copyright {
+  display: block !important;
+  margin: 18px 0 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  color: #d8cfdd !important;
+  text-align: center !important;
+  font: 400 11px/1.5 'Poppins', sans-serif !important;
+}
+@media (max-width: 640px) {
+  html body > footer { padding: 34px 0 20px !important; }
+  html body > footer > .wrap { width: calc(100% - 40px) !important; }
+  html body > footer .foot {
+    min-height: 0 !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 20px !important;
+    padding-bottom: 22px !important;
+  }
+  html body > footer .brand-mark-svg {
+    flex-basis: 42px !important;
+    width: 42px !important;
+    height: 68px !important;
+  }
+  html body > footer .brand { font-size: 21px !important; }
+  html body > footer .footlinks {
+    width: 100% !important;
+    justify-content: flex-start !important;
+    gap: 14px 22px !important;
+  }
+  html body > footer .footlinks a { font-size: 12px !important; }
+  html body > footer .copyright { margin-top: 15px !important; }
+}

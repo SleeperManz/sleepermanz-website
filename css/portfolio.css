@@ -1,0 +1,2856 @@
+
+:root {
+  --bg: #17121F;
+  --surface: #241a2d;
+  --surface-raised: #302039;
+  --border: #76509a;
+  --pink: #f04db8;
+  --text: #f5eaf5;
+  --muted: #c7bacb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  color: var(--text);
+  background: var(--bg);
+  font-family: 'Poppins', sans-serif;
+}
+a { color: inherit; }
+.site-header {
+  position: sticky; top: 0; z-index: 20;
+  min-height: 76px; padding: 12px max(5.2vw, 22px);
+  display: flex; align-items: center; justify-content: space-between; gap: 24px;
+  background: rgba(23,18,31,.72);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.brand { display: inline-flex; align-items: center; gap: 9px; text-decoration: none; flex: 0 0 auto; }
+.brand-logo-mark {
+  display: block; width: 38px; height: 44px; flex: 0 0 auto;
+  object-fit: contain; object-position: center;
+}
+.brand-name { font: 700 13px/1 'IBM Plex Sans Condensed', sans-serif; }
+.main-nav { display: flex; align-items: center; gap: clamp(14px, 2.3vw, 32px); }
+.main-nav a, .footer-nav a {
+  text-decoration: none; font: 700 11px 'Poppins', sans-serif;
+  transition: color .18s ease, border-color .18s ease;
+}
+.main-nav a:hover, .footer-nav a:hover { color: var(--pink); }
+.main-nav a.active { color: var(--pink); }
+.main-nav .nav-contact {
+  border: 2px solid var(--pink); border-radius: 5px;
+  padding: 8px 15px; color: var(--text);
+}
+.main-nav .nav-contact:hover { background: var(--pink); color: white; }
+.site-footer {
+  padding: 24px max(5.2vw, 22px) 14px;
+  background: #21182b;
+}
+.footer-top { display: flex; align-items: center; gap: 42px; min-height: 65px; }
+.footer-nav { display: flex; flex-wrap: wrap; gap: 26px; }
+.footer-nav a { font-size: 10px; }
+.footer-bottom {
+  margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(245,234,245,.3);
+  text-align: center; color: var(--muted); font-size: 9px;
+}
+@media (max-width: 650px) {
+  .site-header { align-items: flex-start; flex-direction: column; gap: 12px; padding-top: 12px; padding-bottom: 12px; }
+  .brand-logo-mark { width: 34px; height: 40px; }
+  .main-nav { width: 100%; gap: 13px; flex-wrap: wrap; }
+  .main-nav a { font-size: 9px; }
+  .main-nav .nav-contact { padding: 5px 9px; }
+  .footer-top { align-items: flex-start; flex-direction: column; gap: 20px; }
+  .footer-nav { gap: 16px; }
+}
+
+.portfolio-page {
+    --pf-bg: #17121F;
+    --pf-surface: #241a2d;
+    --pf-border: #76509a;
+    --pf-pink: #f04db8;
+    --pf-text: #f5eaf5;
+    --pf-muted: #c7bacb;
+    color: var(--pf-text);
+    background: var(--pf-bg);
+    font-family: 'Poppins', sans-serif;
+    padding-bottom: 3.5rem;
+  }
+  .portfolio-page * { box-sizing: border-box; }
+  .portfolio-hero {
+    min-height: 250px;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    padding: 48px max(5.2vw, 24px);
+    border-bottom: 3px solid var(--pf-pink);
+    background:
+      linear-gradient(90deg, rgba(23,18,31,.98) 0%, rgba(35,24,44,.92) 46%, rgba(23,18,31,.24) 100%),
+      radial-gradient(ellipse at 75% 40%, #76509a 0%, #302039 38%, #17121f 75%);
+  }
+  .hero-copy { position: relative; z-index: 1; max-width: 660px; }
+  .eyebrow { font-size: 15px; letter-spacing: .06em; margin: 0 0 5px; }
+  .eyebrow span { color: var(--pf-pink); font-weight: 800; }
+  .portfolio-hero h1 {
+    margin: 0;
+    font-family: 'IBM Plex Sans Condensed', sans-serif;
+    font-size: clamp(42px, 5vw, 62px);
+    line-height: .98;
+    font-weight: 700;
+  }
+  .portfolio-hero h1 span { color: var(--pf-pink); }
+  .portfolio-hero h2 { margin: 9px 0 2px; font-size: 15px; font-weight: 700; }
+  .portfolio-hero p:last-child { margin: 0; color: var(--pf-muted); font-size: 13px; }
+  .hero-art {
+    position: absolute; inset: 0 0 0 48%;
+    display: grid; place-items: center;
+    color: rgba(255,255,255,.32); font-size: 12px; letter-spacing: .15em;
+    background: radial-gradient(ellipse at 65% 45%, rgba(240,77,184,.18), transparent 48%);
+  }
+  .portfolio-content { padding: 25px max(5.2vw, 24px) 0; }
+  .portfolio-toolbar {
+    display: flex; justify-content: space-between; align-items: center;
+    gap: 20px; margin-bottom: 20px;
+  }
+  .filter-group, .filter-buttons, .sort-group { display: flex; align-items: center; }
+  .filter-group { gap: 15px; min-width: 0; }
+  .filter-buttons { gap: 9px; flex-wrap: wrap; }
+  .toolbar-label { font-family: 'IBM Plex Sans Condensed', sans-serif; font-size: 15px; font-weight: 700; letter-spacing: .04em; white-space: nowrap; }
+  .filter-button, .sort-group select {
+    border: 1.5px solid #76509a; border-radius: 20px; background: transparent;
+    color: var(--pf-text); padding: 5px 13px; font: 700 10px 'Poppins', sans-serif;
+    cursor: pointer; letter-spacing: .03em;
+  }
+  .filter-button.active { background: var(--pf-pink); border-color: var(--pf-pink); color: #fff; }
+  .sort-group { gap: 12px; padding-left: 18px; border-left: 2px solid #8c7895; }
+  .sort-group select { min-width: 120px; background: var(--pf-pink); border-color: var(--pf-pink); }
+  .sort-group option { color: #17121f; background: #fff; }
+  .portfolio-grid {
+    display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+    grid-auto-flow: dense; grid-auto-rows: 110px; gap: 12px;
+  }
+  .project-card {
+    position: relative; min-width: 0; grid-row: span 2;
+    border: 2px solid var(--pf-border); border-radius: 5px;
+    overflow: hidden; background: var(--pf-surface);
+  }
+  .project-card.tall { grid-row: span 3; }
+  .project-card.wide { grid-row: span 2; }
+  .project-card[hidden] { display: none; }
+  .project-link { display: flex; flex-direction: column; height: 100%; color: inherit; text-decoration: none; }
+  .project-image {
+    min-height: 0; flex: 1; display: grid; place-items: center; overflow: hidden;
+    background: linear-gradient(135deg, #493253, #241a2d 55%, #17121f);
+  }
+  .image-lastbell { background: linear-gradient(135deg, #286bb1, #17213e 58%, #3a2350); }
+  .image-harvestbound { background: linear-gradient(135deg, #192b53, #302039 55%, #17121f); }
+  .image-chibi { background: linear-gradient(135deg, #d7c7ee, #5d83bb); }
+  .image-handroyal { background: linear-gradient(135deg, #b35c74, #34203e 60%, #17121f); }
+  .image-character { background: linear-gradient(135deg, #e6e1f0, #7775a8); }
+  .image-animation { background: linear-gradient(135deg, #3c5264, #242035); }
+  .image-placeholder { color: rgba(255,255,255,.52); font-size: 10px; letter-spacing: .12em; }
+  .project-caption { padding: 7px 9px 9px; background: linear-gradient(110deg, #2b2035, #211829); }
+  .project-caption h3 { margin: 0 0 5px; font: 700 15px 'IBM Plex Sans Condensed', sans-serif; }
+  .category-tag { display: inline-block; padding: 3px 9px; border-radius: 12px; color: #fff; font: 700 9px 'Poppins', sans-serif; }
+  .category-tag.illustration { background: #e87959; }
+  .category-tag.game-art { background: #5268d8; }
+  .category-tag.animation { background: #9a64d4; }
+  .category-tag.experiments { background: #6cae69; }
+  .expand-project {
+    position: absolute; right: 7px; bottom: 7px; width: 22px; height: 22px;
+    border: 1px solid rgba(255,255,255,.6); border-radius: 3px;
+    background: rgba(23,18,31,.65); color: white; cursor: pointer;
+  }
+  .hidden-project { display: none; }
+  .hidden-project.revealed { display: flex; }
+  .load-more-wrap { display: flex; align-items: center; gap: 0; margin: 18px 0 52px; }
+  .load-line { height: 2px; background: linear-gradient(90deg, var(--pf-pink), #76509a); flex: 1; }
+  .load-more {
+    border: 2px solid var(--pf-pink); border-radius: 5px; background: var(--pf-bg);
+    color: var(--pf-text); padding: 5px 13px; font: 700 10px 'Poppins', sans-serif; cursor: pointer;
+  }
+  .load-more span { color: var(--pf-pink); padding: 0 4px; }
+  .portfolio-cta {
+    margin: 0 max(5.2vw, 24px); min-height: 155px; padding: 22px 25px;
+    display: grid; grid-template-columns: 20% 1fr auto; align-items: center; gap: 18px;
+    border: 2px solid var(--pf-border); border-radius: 5px;
+    background: linear-gradient(110deg, #302039 0%, #241a2d 58%, #1c1525 100%);
+    overflow: hidden;
+  }
+  .cta-character { height: 110px; display: grid; place-items: center; color: #d18ac6; font-size: 11px; letter-spacing: .1em; background: radial-gradient(ellipse, rgba(240,77,184,.2), transparent 70%); }
+  .cta-copy h2 { margin: 0; font: 700 clamp(26px, 3.6vw, 43px)/.94 'IBM Plex Sans Condensed', sans-serif; }
+  .cta-copy h2 span { color: var(--pf-pink); }
+  .cta-copy p { margin: 8px 0 0; color: var(--pf-muted); font-size: 12px; }
+  .cta-button {
+    display: inline-flex; align-items: center; gap: 12px; padding: 12px 20px;
+    border-radius: 5px; background: var(--pf-pink); color: #fff; text-decoration: none;
+    font: 700 16px 'IBM Plex Sans Condensed', sans-serif; white-space: nowrap;
+  }
+  .cta-button span { font-size: 28px; line-height: 15px; }
+  @media (max-width: 850px) {
+    .portfolio-toolbar { align-items: flex-start; flex-direction: column; }
+    .filter-group { align-items: flex-start; flex-direction: column; gap: 10px; }
+    .sort-group { border-left: 0; padding-left: 0; }
+    .portfolio-grid { grid-template-columns: repeat(2, minmax(0,1fr)); grid-auto-rows: 105px; }
+    .portfolio-cta { grid-template-columns: 1fr auto; }
+    .cta-character { display: none; }
+  }
+  @media (max-width: 560px) {
+    .portfolio-hero { min-height: 220px; padding: 35px 22px; }
+    .hero-art { left: 35%; opacity: .45; }
+    .portfolio-content { padding: 20px 14px 0; }
+    .filter-buttons { gap: 7px; }
+    .filter-button { font-size: 9px; padding: 5px 9px; }
+    .portfolio-grid { grid-template-columns: 1fr 1fr; grid-auto-rows: 90px; gap: 8px; }
+    .project-card.tall { grid-row: span 3; }
+    .project-card.wide { grid-row: span 2; }
+    .project-caption h3 { font-size: 13px; }
+    .portfolio-cta { margin: 0 14px; padding: 18px; grid-template-columns: 1fr; text-align: left; }
+    .cta-button { justify-self: start; font-size: 15px; }
+    .cta-copy h2 { font-size: 34px; }
+    .load-more-wrap { margin-bottom: 35px; }
+  }
+/* Update 31 — populated project gallery and project detail modal */
+.project-card { min-height: 0; }
+.project-link { cursor: default; }
+.project-image img { display: block; width: 100%; height: 100%; min-height: 0; object-fit: cover; transition: transform .35s ease; }
+.project-card:hover .project-image img { transform: scale(1.035); }
+.project-caption { min-height: 70px; padding-right: 38px; }
+.project-caption h3 { line-height: 1.18; }
+.expand-project { z-index: 2; width: 28px; height: 28px; display: grid; place-items: center; bottom: 9px; right: 9px; }
+.expand-project svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.project-card[hidden] { display: none !important; }
+.project-card.is-filtered-out { display: none !important; }
+.load-more-wrap[hidden] { display: none; }
+.project-modal { position: fixed; inset: 0; z-index: 100; display: none; place-items: center; padding: 22px; }
+.project-modal.is-open { display: grid; }
+.modal-backdrop { position: absolute; inset: 0; background: rgba(10,7,15,.82); backdrop-filter: blur(8px); }
+.modal-panel { position: relative; z-index: 1; width: min(900px, 100%); max-height: min(88vh, 820px); overflow: auto; display: grid; grid-template-columns: minmax(0,1.35fr) minmax(230px,.8fr); background: #241a2d; border: 2px solid #76509a; border-radius: 5px; box-shadow: 0 18px 70px rgba(0,0,0,.45); }
+.modal-image-wrap { min-height: 280px; background: #17121f; display: grid; place-items: center; }
+.modal-image-wrap img { display: block; width: 100%; height: 100%; max-height: 76vh; object-fit: contain; }
+.modal-copy { padding: 34px 25px; align-self: center; }
+.modal-category { display: inline-block; color: #f04db8; font-size: 10px; font-weight: 700; letter-spacing: .12em; margin-bottom: 10px; }
+.modal-copy h2 { margin: 0 0 12px; font: 700 clamp(25px,3vw,36px)/1.05 'IBM Plex Sans Condensed',sans-serif; }
+.modal-copy p { color: #c7bacb; font-size: 12px; line-height: 1.8; }
+.modal-date { display: block; margin-top: 22px; color: #a99aaf; font-size: 10px; }
+.modal-close { position: absolute; z-index: 3; top: 10px; right: 10px; width: 34px; height: 34px; border: 1px solid rgba(255,255,255,.55); border-radius: 5px; color: white; background: rgba(23,18,31,.82); font-size: 25px; line-height: 1; cursor: pointer; }
+body.modal-open { overflow: hidden; }
+@media (max-width: 650px) { .modal-panel { grid-template-columns: 1fr; max-height: 90vh; }.modal-image-wrap { min-height: 180px; max-height: 52vh; }.modal-image-wrap img { max-height: 52vh; }.modal-copy { padding: 20px; }.project-caption { min-height: 66px; } }
+
+/* Update 32 — image-free placeholders, reliable progressive reveal, mirrored load-more lines */
+.project-card[hidden] { display: none !important; }
+.project-image { position: relative; min-height: 0; }
+.project-art-placeholder {
+  width: 100%; height: 100%; min-height: 150px; position: relative; overflow: hidden;
+  display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px;
+  background:
+    radial-gradient(circle at 72% 28%, rgba(240,77,184,.38), transparent 28%),
+    radial-gradient(circle at 25% 78%, rgba(139,202,255,.24), transparent 32%),
+    linear-gradient(135deg, #45304f 0%, #2c2039 48%, #1b1525 100%);
+}
+.project-card:nth-child(3n) .project-art-placeholder {
+  background: radial-gradient(circle at 30% 35%, rgba(166,107,255,.42), transparent 34%), linear-gradient(135deg,#27344e,#292039 65%,#17121f);
+}
+.project-card:nth-child(3n + 1) .project-art-placeholder {
+  background: radial-gradient(circle at 72% 25%, rgba(240,77,184,.34), transparent 32%), linear-gradient(135deg,#4b3047,#292039 65%,#17121f);
+}
+.placeholder-mark {
+  display: grid; place-items: center; width: 62px; height: 62px; border: 1px solid rgba(255,255,255,.45);
+  border-radius: 18px; color: rgba(255,255,255,.9); font: 700 25px 'IBM Plex Sans Condensed',sans-serif;
+  transform: rotate(-7deg); background: rgba(23,18,31,.28);
+}
+.placeholder-label { max-width: 80%; color: rgba(255,255,255,.9); font: 700 14px 'IBM Plex Sans Condensed',sans-serif; text-align: center; }
+.placeholder-note { color: rgba(255,255,255,.48); font-size: 8px; letter-spacing: .18em; }
+.load-more-wrap .load-line:first-child { background: linear-gradient(90deg, #76509a 0%, var(--pf-pink) 100%); }
+.load-more-wrap .load-line:last-child { background: linear-gradient(90deg, var(--pf-pink) 0%, #76509a 100%); }
+.load-more:disabled { opacity: .5; cursor: default; }
+.modal-art-placeholder {
+  width: 100%; min-height: 320px; display: flex; flex-direction: column; gap: 18px;
+  justify-content: center; align-items: center; text-align: center;
+  background: radial-gradient(circle at 70% 28%, rgba(240,77,184,.3), transparent 30%),
+              radial-gradient(circle at 25% 75%, rgba(139,202,255,.2), transparent 32%),
+              linear-gradient(135deg,#45304f,#1b1525);
+}
+.modal-art-placeholder .placeholder-mark { width: 92px; height: 92px; font-size: 38px; }
+.modal-placeholder-title { max-width: 80%; color: rgba(255,255,255,.85); font: 700 20px 'IBM Plex Sans Condensed',sans-serif; }
+
+/* Update 33 — gallery breathing room and artwork-focused lightbox */
+.portfolio-grid { margin-bottom: 30px; }
+.load-more-wrap { margin-top: 0; margin-bottom: 52px; }
+.load-more-wrap[hidden] { display: none !important; }
+.portfolio-grid + .load-more-wrap[hidden] { margin-bottom: 0; }
+.portfolio-grid { padding-bottom: 2px; }
+
+.project-modal { padding: 24px; }
+.modal-panel {
+  width: min(1080px, 92vw);
+  max-height: 90vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #241a2d;
+}
+.modal-image-wrap {
+  width: 100%;
+  min-height: 0;
+  height: min(68vh, 720px);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  background: #17121f;
+}
+.modal-art-placeholder {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  gap: 0;
+  background:
+    radial-gradient(circle at 70% 28%, rgba(240,77,184,.30), transparent 30%),
+    radial-gradient(circle at 25% 75%, rgba(139,202,255,.20), transparent 32%),
+    linear-gradient(135deg,#45304f,#1b1525);
+}
+.modal-art-placeholder .placeholder-mark { width: 100px; height: 100px; font-size: 42px; }
+.modal-art-placeholder .modal-placeholder-title { display: none; }
+.modal-copy {
+  width: 100%;
+  padding: 14px 20px 16px;
+  align-self: stretch;
+  background: #241a2d;
+}
+.modal-copy h2 {
+  margin: 0;
+  padding-right: 42px;
+  font: 700 clamp(20px,2.4vw,28px)/1.1 'IBM Plex Sans Condensed',sans-serif;
+}
+.modal-close {
+  top: 12px;
+  right: 12px;
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 5px;
+  background: rgba(23,18,31,.9);
+  color: #fff;
+  font-size: 26px;
+  line-height: 1;
+}
+@media (max-width: 650px) {
+  .portfolio-grid { margin-bottom: 24px; }
+  .modal-panel { width: 96vw; max-height: 88vh; }
+  .modal-image-wrap { height: 58vh; min-height: 0; }
+  .modal-copy { padding: 12px 15px 14px; }
+  .modal-close { top: 8px; right: 8px; }
+}
+
+
+/* Update 35 — exact Home/Index header geometry and navigation treatment */
+.site-header {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 20 !important;
+  height: 76px !important;
+  min-height: 76px !important;
+  padding: 12px max(5.2vw, 22px) !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 24px !important;
+  background: rgba(23,18,31,.72) !important;
+  -webkit-backdrop-filter: blur(18px) !important;
+  backdrop-filter: blur(18px) !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+.site-header .wrap { width: min(1200px, calc(100% - 80px)); margin: 0 auto; }
+.site-header .nav { width: 100%; height: 100%; display: flex; align-items: center; justify-content: space-between; }
+.site-header .brand { display: inline-flex; align-items: center; gap: 9px; flex: 0 0 auto; color: var(--pf-text); text-decoration: none; }
+.site-header .brand-mark-svg { display: inline-flex; align-items: center; justify-content: center; width: 38px; height: 54px; flex: 0 0 auto; overflow: hidden; }
+.site-header .brand-mark-svg svg { display: block; width: 100%; height: 100%; }
+.site-header .brand > span:last-child { font: 700 13px/1 'IBM Plex Sans Condensed',sans-serif; color: var(--pf-text); }
+.site-header .toggle { display: none; }
+.site-header .main-nav { display: flex; align-items: center; gap: clamp(14px,2.3vw,32px); width: auto; flex-wrap: nowrap; }
+.site-header .main-nav a {
+  display: inline-flex; align-items: center; min-height: 34px; padding: 0;
+  border: 0; border-radius: 0; background: transparent;
+  color: var(--pf-text); text-decoration: none;
+  font: 700 11px 'Poppins',sans-serif; text-transform: uppercase;
+}
+.site-header .main-nav a:hover { color: var(--pf-pink); }
+.site-header .main-nav a.active,
+.site-header .main-nav a[aria-current="page"] { color: var(--pf-pink) !important; background: transparent !important; }
+.site-header .main-nav a.nav-contact {
+  border: 1px solid var(--pf-pink) !important;
+  border-radius: 5px !important;
+  padding: 8px 15px !important;
+  color: var(--pf-pink) !important;
+  background: transparent !important;
+}
+.site-header .main-nav a.nav-contact:hover { background: var(--pf-pink) !important; color: white !important; }
+@media (max-width: 650px) {
+  .site-header { height: auto !important; min-height: 68px !important; flex-direction: column !important; align-items: flex-start !important; gap: 12px !important; padding-top: 12px !important; padding-bottom: 12px !important; }
+  .site-header .brand-mark-svg { width: 34px; height: 40px; }
+  .site-header .main-nav { width: 100%; gap: 13px; flex-wrap: wrap; }
+  .site-header .main-nav a { font-size: 9px; }
+  .site-header .main-nav a.nav-contact { padding: 5px 9px !important; }
+}
+
+/* Update 36 — align CTA edges with the portfolio content/grid gutters */
+.portfolio-cta {
+  width: auto;
+  margin-left: max(5.2vw, 24px) !important;
+  margin-right: max(5.2vw, 24px) !important;
+  box-sizing: border-box;
+}
+@media (max-width: 760px) {
+  .portfolio-cta {
+    margin-left: 14px !important;
+    margin-right: 14px !important;
+  }
+}
+
+/* Update 37 — match the Home navbar's centered 1200px content rail */
+.site-header {
+  width: 100% !important;
+  height: 89px !important;
+  min-height: 89px !important;
+  padding: 0 !important;
+  display: block !important;
+  background: rgba(23,18,31,.72) !important;
+}
+.site-header > .wrap.nav {
+  width: min(1200px, calc(100% - 48px)) !important;
+  max-width: 1200px !important;
+  height: 100% !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+}
+.site-header .brand { gap: 10px !important; }
+.site-header .brand-mark-svg { width: 38px !important; height: 54px !important; }
+.site-header .brand > span:last-child {
+  font-family: 'IBM Plex Sans Condensed', sans-serif !important;
+  font-size: 13px !important;
+  line-height: .92 !important;
+  font-weight: 700 !important;
+}
+.site-header .main-nav {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-end !important;
+  gap: 48px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+.site-header .main-nav a {
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  line-height: 1 !important;
+  font-weight: 700 !important;
+  min-height: 36px !important;
+}
+.site-header .main-nav a.nav-contact {
+  min-height: 36px !important;
+  padding: 0 15px !important;
+}
+@media (max-width: 760px) {
+  .site-header { height: 72px !important; min-height: 72px !important; }
+  .site-header > .wrap.nav {
+    width: calc(100% - 32px) !important;
+    flex-direction: row !important;
+  }
+  .site-header .main-nav { gap: 14px !important; }
+  .site-header .main-nav a { font-size: 10px !important; }
+}
+
+/* UPDATE #38 — shared Home/Portfolio navbar: exact same structure and styling */
+header{height:82px!important;position:sticky!important;top:0!important;z-index:20!important;background:rgba(23,18,31,.58)!important;-webkit-backdrop-filter:blur(18px) saturate(135%)!important;backdrop-filter:blur(18px) saturate(135%)!important;border:0!important;box-shadow:none!important}
+header .wrap{width:min(var(--max,1200px),calc(100% - 80px))!important;margin:0 auto!important}
+header .nav{height:100%!important;display:flex!important;align-items:center!important;justify-content:space-between!important}
+header .brand{display:flex!important;align-items:center!important;gap:9px!important;font-size:13px!important;font-weight:950!important;line-height:.9!important;letter-spacing:-.035em!important}
+header .brand-mark-svg{display:inline-flex!important;align-items:center!important;justify-content:center!important;flex:0 0 auto!important;width:48px!important;height:54px!important;overflow:hidden!important}
+header .brand-mark-svg svg{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important}
+header .links{display:flex!important;align-items:center!important;gap:clamp(18px,2.4vw,32px)!important;font-size:13px!important;font-weight:850!important;text-transform:uppercase!important}
+header .links a{display:inline-flex!important;align-items:center!important;min-height:34px!important;padding:7px 11px!important;border-radius:5px!important;transition:background .18s ease,color .18s ease!important}
+header .links a:hover{color:var(--pink,#F04DB8)!important}
+header .links a.active,header .links a[aria-current=page]{background:transparent!important;color:var(--pink,#F04DB8)!important}
+header .links a.active:hover,header .links a[aria-current=page]:hover{background:transparent!important;color:#ff8bd5!important}
+header .links a.contact{border:1px solid var(--pink,#F04DB8)!important;padding:7px 15px!important;color:var(--pink,#F04DB8)!important;border-radius:5px!important;background:transparent!important}
+header .links a.contact:hover{background:var(--pink,#F04DB8)!important;color:#17121F!important}
+header .toggle{display:none!important}
+@media(max-width:760px){header{height:68px!important}header .wrap{width:calc(100% - 36px)!important}header .toggle{display:block!important}header .links{display:none!important;position:absolute!important;top:67px!important;left:0!important;right:0!important;background:#1e1628!important;padding:18px 24px!important;flex-direction:column!important;align-items:stretch!important;gap:12px!important;border-bottom:1px solid var(--line,#51465C)!important}header .links.open{display:flex!important}header .brand-mark-svg{width:42px!important;height:48px!important}}
+
+
+/* UPDATE #39 — Portfolio navbar text reset to match Home */
+header .links,
+header .links a,
+header .links a:link,
+header .links a:visited,
+header .links a:hover,
+header .links a:focus,
+header .links a:active {
+  font-weight: 500 !important;
+  text-decoration: none !important;
+  text-decoration-line: none !important;
+  text-decoration-thickness: 0 !important;
+  text-underline-offset: 0 !important;
+  text-shadow: none !important;
+}
+header .links a {
+  border-bottom: 0 !important;
+  box-shadow: none !important;
+}
+header .links a.active,
+header .links a[aria-current="page"] {
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+header .links a.contact {
+  font-weight: 500 !important;
+  text-decoration: none !important;
+}
+
+
+/* UPDATE #53 — align Portfolio hero content with the shared site grid. */
+.portfolio-page .portfolio-hero {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+}
+.portfolio-page .portfolio-hero .hero-copy {
+  box-sizing: border-box !important;
+  width: min(1128px, calc(100% - 48px)) !important;
+  max-width: 1128px !important;
+  margin-left: auto !important;
+  margin-right: auto !important;
+}
+@media (max-width: 760px) {
+  .portfolio-page .portfolio-hero .hero-copy {
+    width: calc(100% - 36px) !important;
+  }
+}
+@media (max-width: 560px) {
+  .portfolio-page .portfolio-hero {
+    padding-top: 35px !important;
+    padding-bottom: 35px !important;
+  }
+  .portfolio-page .portfolio-hero .hero-copy {
+    width: calc(100% - 28px) !important;
+  }
+}
+
+
+/* UPDATE #65 — replace the solid Portfolio hero separator with the Services-style gradient. */
+.portfolio-page .portfolio-hero {
+  border-bottom: 0 !important;
+  position: relative !important;
+}
+.portfolio-page .portfolio-hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    rgba(240,77,184,0) 0%,
+    rgba(240,77,184,.28) 18%,
+    rgba(240,77,184,.82) 50%,
+    rgba(240,77,184,.28) 82%,
+    rgba(240,77,184,0) 100%
+  );
+  pointer-events: none;
+}
+
+
+/* UPDATE #67 — Portfolio cards and multi-image project gallery are data-driven. */
+.project-link {
+  appearance:none; border:0; padding:0; width:100%; text-align:inherit;
+  background:transparent; cursor:pointer; font:inherit;
+}
+.project-cover-image { display:block; width:100%; height:100%; min-height:220px; object-fit:cover; transition:transform .35s ease; }
+.project-card:hover .project-cover-image { transform:scale(1.035); }
+.project-image:has(.project-cover-image) { display:block; }
+.project-image .project-art-placeholder { width:100%; height:100%; min-height:220px; }
+.filter-buttons { display:flex; flex-wrap:wrap; gap:8px; }
+.modal-gallery-view {
+  width:100%; max-height:76vh; overflow:auto; padding:12px;
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px;
+  align-content:start;
+}
+.portfolio-gallery-item { margin:0; min-width:0; overflow:hidden; background:#17121f; border-radius:5px; }
+.portfolio-gallery-item.featured { grid-column:1 / -1; }
+.portfolio-gallery-item img { display:block; width:100%; max-height:390px; object-fit:contain; background:#17121f; }
+.portfolio-gallery-item:not(.featured) img { max-height:220px; width:100%; object-fit:cover; }
+.modal-empty { grid-column:1 / -1; min-height:300px; }
+.project-card .project-link:focus-visible,
+.project-card .expand-project:focus-visible,
+.filter-button:focus-visible { outline:2px solid var(--pink); outline-offset:3px; }
+@media(max-width:650px) {
+  .modal-gallery-view { grid-template-columns:1fr; max-height:48vh; }
+  .portfolio-gallery-item.featured { grid-column:auto; }
+  .portfolio-gallery-item img { max-height:260px; }
+}
+
+
+/* UPDATE #69 — Project detail metadata: category badge uses the same category palette;
+   project descriptions are intentionally omitted from the detail panel. */
+.modal-copy { display:flex; flex-direction:column; align-items:flex-start; gap:0; }
+.modal-category {
+  width:max-content; margin:0 0 12px; padding:4px 10px; border-radius:12px;
+  color:#fff; font:700 9px 'Poppins',sans-serif; letter-spacing:.08em;
+}
+.modal-category.illustration { background:#e87959; }
+.modal-category.game-art { background:#5268d8; }
+.modal-category.animation { background:#9a64d4; }
+.modal-category.experiments { background:#6cae69; }
+.modal-copy h2 { margin:0; }
+
+
+/* UPDATE #70 — Ensure portfolio detail category badge text matches the bright project title. */
+#modal-category.modal-category,
+#modal-category.category-tag {
+  color: #F5EAF5 !important;
+  -webkit-text-fill-color: #F5EAF5 !important;
+  opacity: 1 !important;
+}
+
+
+/* UPDATE #100 — Portfolio CTA follows the approved final Services CTA */
+body.portfolio-page .site-cta {
+  position: relative !important;
+  z-index: 2 !important;
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: 220px minmax(0, 1fr) auto !important;
+  grid-template-rows: 156px !important;
+  align-items: center !important;
+  gap: 16px !important;
+  width: min(1128px, calc(100% - 48px)) !important;
+  min-height: 156px !important;
+  height: 156px !important;
+  margin: 56px auto 36px !important;
+  padding: 0 20px 0 16px !important;
+  overflow: visible !important;
+  isolation: isolate !important;
+  border: 1px solid rgba(166,107,255,.72) !important;
+  border-radius: 5px !important;
+  background:
+    radial-gradient(ellipse at 20% 50%, rgba(240,77,184,.16), transparent 36%),
+    linear-gradient(110deg, #2c2038, #21172b) !important;
+  text-align: left !important;
+}
+body.portfolio-page .site-cta > .cta-visual-placeholder {
+  position: absolute !important;
+  left: 14px !important;
+  bottom: 0 !important;
+  z-index: 3 !important;
+  display: flex !important;
+  align-items: flex-end !important;
+  justify-content: center !important;
+  width: 250px !important;
+  height: 228px !important;
+  min-height: 228px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body.portfolio-page .site-cta > .cta-visual-placeholder .cta-placeholder-mark { display: none !important; }
+body.portfolio-page .site-cta > .cta-visual-placeholder > .services-cta-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  object-fit: contain !important;
+  object-position: center bottom !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+body.portfolio-page .site-cta > .cta-copy {
+  position: relative !important;
+  z-index: 2 !important;
+  grid-column: 2 !important;
+  grid-row: 1 !important;
+  min-width: 0 !important;
+  align-self: center !important;
+  margin: 0 !important;
+}
+body.portfolio-page .site-cta > .cta-copy h2 {
+  margin: 0 !important;
+  color: #f5eaf5 !important;
+  font-family: 'IBM Plex Sans Condensed', sans-serif !important;
+  font-size: clamp(39px, 4.8vw, 52px) !important;
+  font-weight: 800 !important;
+  line-height: .9 !important;
+  letter-spacing: -.015em !important;
+  text-transform: uppercase !important;
+}
+body.portfolio-page .site-cta > .cta-copy h2 span { color: #f04db8 !important; }
+body.portfolio-page .site-cta > .cta-copy p {
+  margin: 5px 0 0 !important;
+  color: #d6cbdc !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 400 !important;
+  line-height: 1.35 !important;
+}
+body.portfolio-page .site-cta > .cta-button {
+  position: relative !important;
+  z-index: 4 !important;
+  grid-column: 3 !important;
+  grid-row: 1 !important;
+  justify-self: end !important;
+  align-self: center !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 10px !important;
+  min-width: 0 !important;
+  min-height: 46px !important;
+  margin: 0 !important;
+  padding: 12px 25px !important;
+  border: 0 !important;
+  border-radius: 6px !important;
+  clip-path: none !important;
+  background: #f04db8 !important;
+  color: #fff !important;
+  font-family: 'Poppins', sans-serif !important;
+  font-size: 13px !important;
+  font-weight: 800 !important;
+  line-height: 1.15 !important;
+  letter-spacing: .01em !important;
+  text-decoration: none !important;
+  white-space: nowrap !important;
+}
+body.portfolio-page .site-cta > .cta-button span {
+  margin-left: 0 !important;
+  font-size: 22px !important;
+  line-height: .8 !important;
+}
+body.portfolio-page .load-more-wrap { margin-bottom: 0 !important; }
+
+@media (max-width: 900px) {
+  body.portfolio-page .site-cta {
+    grid-template-columns: 170px minmax(0, 1fr) auto !important;
+    grid-template-rows: 146px !important;
+    min-height: 146px !important;
+    height: 146px !important;
+    gap: 12px !important;
+    padding-right: 14px !important;
+    margin-top: 48px !important;
+  }
+  body.portfolio-page .site-cta > .cta-visual-placeholder {
+    left: 8px !important;
+    width: 195px !important;
+    height: 190px !important;
+    min-height: 190px !important;
+  }
+  body.portfolio-page .site-cta > .cta-copy h2 { font-size: clamp(30px, 4.3vw, 42px) !important; }
+  body.portfolio-page .site-cta > .cta-copy p { font-size: 11px !important; }
+  body.portfolio-page .site-cta > .cta-button {
+    min-height: 42px !important;
+    padding: 10px 21px !important;
+    font-size: 12px !important;
+  }
+}
+@media (max-width: 560px) {
+  body.portfolio-page .site-cta {
+    grid-template-columns: 104px minmax(0, 1fr) !important;
+    grid-template-rows: auto auto !important;
+    min-height: 142px !important;
+    height: auto !important;
+    width: calc(100% - 28px) !important;
+    margin: 40px auto 28px !important;
+    padding: 16px 12px 15px 0 !important;
+    gap: 8px 10px !important;
+  }
+  body.portfolio-page .site-cta > .cta-visual-placeholder {
+    left: 0 !important;
+    bottom: 0 !important;
+    width: 120px !important;
+    height: 156px !important;
+    min-height: 156px !important;
+  }
+  body.portfolio-page .site-cta > .cta-copy {
+    grid-column: 2 !important;
+    grid-row: 1 !important;
+  }
+  body.portfolio-page .site-cta > .cta-copy h2 {
+    font-size: clamp(23px, 6.2vw, 31px) !important;
+    line-height: .94 !important;
+  }
+  body.portfolio-page .site-cta > .cta-copy p {
+    margin-top: 5px !important;
+    font-size: 9px !important;
+  }
+  body.portfolio-page .site-cta > .cta-button {
+    grid-column: 2 !important;
+    grid-row: 2 !important;
+    justify-self: start !important;
+    align-self: start !important;
+    min-height: 34px !important;
+    padding: 8px 18px !important;
+    font-size: 9px !important;
+  }
+  body.portfolio-page .site-cta > .cta-button span { font-size: 18px !important; }
+}
+
+
+/* UPDATE #101 — Wider safe clearance before Portfolio CTA.
+   The character rises above the panel, so the spacing accounts for that overhang. */
+body.portfolio-page .site-cta {
+  margin-top: 120px !important;
+}
+
+@media (max-width: 900px) {
+  body.portfolio-page .site-cta {
+    margin-top: 88px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page .site-cta {
+    margin-top: 60px !important;
+  }
+}
+
+
+/* UPDATE #102 — Portfolio project detail artwork gets a larger viewing canvas.
+   Keep the whole illustration visible, but use most of the modal width/height. */
+body.portfolio-page .project-modal {
+  padding: 18px !important;
+  place-items: center !important;
+}
+body.portfolio-page .project-modal .modal-panel {
+  box-sizing: border-box !important;
+  width: min(1400px, 96vw) !important;
+  height: min(90vh, 960px) !important;
+  max-height: 90vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  overflow: hidden !important;
+}
+body.portfolio-page .project-modal .modal-image-wrap {
+  box-sizing: border-box !important;
+  display: flex !important;
+  flex: 1 1 auto !important;
+  align-items: stretch !important;
+  justify-content: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 18px 22px 8px !important;
+  overflow: hidden !important;
+}
+body.portfolio-page .project-modal .modal-gallery-view {
+  box-sizing: border-box !important;
+  display: grid !important;
+  grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+  align-content: start !important;
+  gap: 12px !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item {
+  box-sizing: border-box !important;
+  min-width: 0 !important;
+  width: 100% !important;
+  margin: 0 !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+  display: flex !important;
+  grid-column: 1 / -1 !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: min(68vh, 720px) !important;
+  min-height: 0 !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item.featured img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: none !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  background: #17121f !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 0 !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  max-height: 300px !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+body.portfolio-page .project-modal .modal-copy {
+  box-sizing: border-box !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  padding: 12px 20px 17px !important;
+  align-self: stretch !important;
+  background: #241a2d !important;
+}
+body.portfolio-page .project-modal .modal-copy h2 {
+  margin: 0 !important;
+  padding-right: 48px !important;
+}
+
+/* Keep the image canvas large on tablets while retaining enough title space. */
+@media (max-width: 760px) {
+  body.portfolio-page .project-modal {
+    padding: 10px !important;
+  }
+  body.portfolio-page .project-modal .modal-panel {
+    width: 98vw !important;
+    height: 92vh !important;
+    max-height: 92vh !important;
+  }
+  body.portfolio-page .project-modal .modal-image-wrap {
+    padding: 12px 12px 6px !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+    height: 66vh !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+    max-height: 220px !important;
+  }
+  body.portfolio-page .project-modal .modal-copy {
+    padding: 10px 14px 14px !important;
+  }
+}
+@media (max-width: 560px) {
+  body.portfolio-page .project-modal .modal-gallery-view {
+    grid-template-columns: 1fr !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+    grid-column: 1 !important;
+    height: 58vh !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+    max-height: 200px !important;
+  }
+}
+
+
+/* UPDATE #103 — Natural-ratio image fitting inside the full modal image boundary.
+   Landscape artwork expands to the available width; portrait artwork expands to
+   the available height. The intrinsic ratio is never stretched or cropped. */
+body.portfolio-page .project-modal .modal-image-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: auto !important;
+  flex: 1 1 auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 18px 22px 8px !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+
+body.portfolio-page .project-modal .modal-gallery-view {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  gap: 14px !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  padding: 0 !important;
+  overflow-y: auto !important;
+  overflow-x: hidden !important;
+}
+
+body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: min(68vh, 720px) !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+
+/* This is the important part: intrinsic width/height determine how the image
+   uses the available bounds. No forced 100% width/height and no crop. */
+body.portfolio-page .project-modal .portfolio-gallery-item.featured img {
+  position: static !important;
+  display: block !important;
+  flex: 0 1 auto !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: auto !important;
+  background: transparent !important;
+}
+
+/* Additional gallery images obey the same natural-ratio rule. */
+body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+  max-height: 55vh !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 55vh !important;
+  object-fit: contain !important;
+  object-position: center !important;
+  aspect-ratio: auto !important;
+  background: transparent !important;
+}
+
+@media (max-width: 760px) {
+  body.portfolio-page .project-modal .modal-image-wrap {
+    padding: 12px 12px 6px !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+    height: 66vh !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured),
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+    max-height: 42vh !important;
+  }
+}
+@media (max-width: 560px) {
+  body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+    height: 58vh !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured),
+  body.portfolio-page .project-modal .portfolio-gallery-item:not(.featured) img {
+    max-height: 38vh !important;
+  }
+}
+
+
+/* UPDATE #104 — Single media portfolio: YouTube thumbnail and player */
+.project-card.has-video .project-image {
+  position: relative;
+}
+.project-card.has-video .project-video-thumbnail {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 220px;
+  object-fit: cover;
+}
+.project-card.has-video .project-video-play {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  z-index: 2;
+  width: 54px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  transform: translate(-50%, -50%);
+  border-radius: 10px;
+  background: rgba(240, 30, 30, .94);
+  box-shadow: 0 5px 20px rgba(0,0,0,.28);
+  pointer-events: none;
+  transition: transform .2s ease, background .2s ease;
+}
+.project-card.has-video:hover .project-video-play {
+  transform: translate(-50%, -50%) scale(1.08);
+  background: #ff2424;
+}
+.project-card.has-video .project-video-play svg {
+  width: 23px;
+  height: 23px;
+  fill: #fff;
+}
+.project-card.has-video .project-video-play path {
+  stroke: none;
+}
+.project-modal .portfolio-gallery-item.featured.is-video {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: min(68vh, 720px) !important;
+  max-height: 68vh !important;
+  aspect-ratio: auto !important;
+  background: #000 !important;
+}
+.project-modal .portfolio-gallery-item.featured.is-video iframe {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  border: 0 !important;
+  aspect-ratio: 16 / 9 !important;
+  background: #000 !important;
+}
+@media (max-width: 760px) {
+  .project-modal .portfolio-gallery-item.featured.is-video {
+    height: 58vh !important;
+    max-height: 58vh !important;
+  }
+}
+@media (max-width: 560px) {
+  .project-modal .portfolio-gallery-item.featured.is-video {
+    height: 48vh !important;
+    max-height: 48vh !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #106 — PORTFOLIO LAYOUT SIZES
+   standard: one column, 4:3 media frame
+   wide:     two columns, same media-frame height as standard
+   tall:     one column, 1.6x the standard media-frame height
+   Images stay uncropped and undistorted via object-fit: contain.
+========================================================= */
+
+/* Replace the previous CSS multi-column masonry with a real grid so
+   the data-driven .standard / .wide / .tall classes can take effect. */
+body.portfolio-page #portfolio-grid,
+.portfolio-page #portfolio-grid,
+#portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-flow: dense !important;
+  grid-auto-rows: auto !important;
+  align-items: start !important;
+  align-content: start !important;
+  gap: 16px !important;
+  column-count: initial !important;
+  column-gap: normal !important;
+  column-fill: initial !important;
+}
+
+#portfolio-grid > .project-card {
+  display: flex !important;
+  flex-direction: column !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  grid-column: span 1 !important;
+  grid-row: auto !important;
+  align-self: start !important;
+  break-inside: auto !important;
+  -webkit-column-break-inside: auto !important;
+  overflow: hidden !important;
+}
+
+#portfolio-grid > .project-card.wide {
+  grid-column: span 2 !important;
+}
+
+#portfolio-grid > .project-card.tall {
+  grid-column: span 1 !important;
+}
+
+#portfolio-grid > .project-card[hidden] {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card .project-link {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  cursor: pointer !important;
+}
+
+/* Standard and Wide artwork areas use a 16:9 frame. This matches
+   landscape artwork and YouTube thumbnails without letterboxing. */
+#portfolio-grid > .project-card .project-image {
+  position: relative !important;
+  display: grid !important;
+  place-items: center !important;
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+
+/* Wide spans two columns and keeps the same 16:9 media ratio.
+   It is therefore a larger featured card, not an ultra-wide letterboxed frame. */
+#portfolio-grid > .project-card.wide .project-image {
+  aspect-ratio: 16 / 9 !important;
+}
+
+/* Tall is a portrait frame for vertical artwork. */
+#portfolio-grid > .project-card.tall .project-image {
+  aspect-ratio: 5 / 6 !important;
+}
+
+/* Preserve the original art ratio inside each layout frame. */
+#portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-video-thumbnail {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #17121f !important;
+}
+
+#portfolio-grid > .project-card .project-art-placeholder {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#portfolio-grid > .project-card .project-caption {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  padding: 10px 12px !important;
+}
+
+#portfolio-grid > .project-card .project-caption h3 {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+
+/* Keep the existing expand control over the media/card area. */
+#portfolio-grid > .project-card .expand-project {
+  z-index: 3 !important;
+}
+
+/* Tablet: two columns; wide still spans both. */
+@media (max-width: 900px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 12px !important;
+  }
+}
+
+/* Mobile: one column. Wide changes to a landscape frame instead of
+   becoming an excessively panoramic strip in the single-column layout. */
+@media (max-width: 560px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  #portfolio-grid > .project-card.wide {
+    grid-column: span 1 !important;
+  }
+
+  #portfolio-grid > .project-card.wide .project-image {
+    aspect-ratio: 16 / 9 !important;
+  }
+
+  #portfolio-grid > .project-card .project-caption {
+    min-height: 66px !important;
+    padding: 9px 11px !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #107 — FIX CARD MEDIA PROPORTIONS
+   Standard/Wide: 16:9 to suit landscape artwork and video.
+   Tall: portrait 5:6. Popup still displays full uncropped media.
+========================================================= */
+
+
+/* =========================================================
+   UPDATE #108 — TRUE MASONRY PACKING FOR PORTFOLIO CARDS
+   JS assigns each card to the shortest available column(s).
+   Standard: 1 column / 16:9 media.
+   Wide:     2 columns / 16:9 media.
+   Tall:     1 column / 5:6 media.
+   This avoids the large blank row gaps caused by a tall card.
+========================================================= */
+
+#portfolio-grid {
+  display: grid !important;
+  grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+  grid-auto-rows: 8px !important;
+  grid-auto-flow: row !important;
+  align-items: stretch !important;
+  align-content: start !important;
+  gap: 12px !important;
+  column-count: initial !important;
+  column-gap: 12px !important;
+  column-fill: initial !important;
+  position: relative !important;
+}
+
+#portfolio-grid > .project-card {
+  display: flex !important;
+  flex-direction: column !important;
+  align-self: stretch !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  break-inside: auto !important;
+  -webkit-column-break-inside: auto !important;
+}
+
+#portfolio-grid > .project-card[hidden] {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card .project-link {
+  display: flex !important;
+  flex: 1 1 auto !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+#portfolio-grid > .project-card .project-image {
+  position: relative !important;
+  display: grid !important;
+  flex: 0 0 auto !important;
+  place-items: center !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  aspect-ratio: 16 / 9 !important;
+  overflow: hidden !important;
+  background: #17121f !important;
+}
+
+#portfolio-grid > .project-card.tall .project-image {
+  aspect-ratio: 5 / 6 !important;
+}
+
+/* Wide is genuinely two columns on desktop/tablet. */
+#portfolio-grid > .project-card.wide {
+  grid-column: span 2;
+}
+
+#portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-video-thumbnail {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  background: #17121f !important;
+}
+
+#portfolio-grid > .project-card .project-art-placeholder {
+  display: flex !important;
+  width: 100% !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  aspect-ratio: auto !important;
+  justify-content: center !important;
+  align-items: center !important;
+}
+
+#portfolio-grid > .project-card .project-caption {
+  display: flex !important;
+  flex: 0 0 auto !important;
+  flex-direction: column !important;
+  align-items: flex-start !important;
+  justify-content: center !important;
+  gap: 7px !important;
+  width: 100% !important;
+  min-height: 72px !important;
+  padding: 10px 12px !important;
+}
+
+#portfolio-grid > .project-card .project-caption h3 {
+  display: -webkit-box !important;
+  max-width: 100% !important;
+  margin: 0 !important;
+  overflow: hidden !important;
+  -webkit-box-orient: vertical !important;
+  -webkit-line-clamp: 2 !important;
+  line-clamp: 2 !important;
+}
+
+#portfolio-grid > .project-card .expand-project {
+  z-index: 3 !important;
+}
+
+@media (max-width: 900px) {
+  #portfolio-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  #portfolio-grid {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 12px !important;
+  }
+
+  #portfolio-grid > .project-card.wide {
+    grid-column: span 1 !important;
+  }
+
+  #portfolio-grid > .project-card .project-caption {
+    min-height: 66px !important;
+    padding: 9px 11px !important;
+  }
+}
+
+/* =========================================================
+   UPDATE #109 — IMAGE-ONLY PINTEREST GALLERY
+   Remove metadata/card chrome and use natural-ratio columns.
+========================================================= */
+
+/* The image-only feed has no categories, titles, or dates to filter/sort. */
+body.portfolio-page .portfolio-toolbar,
+.portfolio-page .portfolio-toolbar {
+  display: none !important;
+}
+
+body.portfolio-page #portfolio-grid,
+.portfolio-page #portfolio-grid,
+#portfolio-grid {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  column-count: 3 !important;
+  column-gap: 14px !important;
+  column-fill: balance !important;
+  grid-template-columns: none !important;
+  grid-auto-rows: initial !important;
+  grid-auto-flow: initial !important;
+  gap: 0 !important;
+  margin: 0 0 28px !important;
+  padding: 0 !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card,
+#portfolio-grid > .project-card {
+  display: inline-block !important;
+  vertical-align: top !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 0 14px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  background: transparent !important;
+  overflow: visible !important;
+  break-inside: avoid !important;
+  -webkit-column-break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+#portfolio-grid > .project-card[hidden] {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card .project-link {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  outline-offset: 4px;
+  background: transparent !important;
+  overflow: hidden !important;
+  cursor: zoom-in !important;
+  text-align: left !important;
+  line-height: 0 !important;
+}
+
+#portfolio-grid > .project-card .project-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+#portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-video-thumbnail {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: initial !important;
+  object-position: center !important;
+  background: transparent !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  transition: transform .25s ease, opacity .25s ease !important;
+}
+
+#portfolio-grid > .project-card .project-link:hover img {
+  transform: scale(1.015) !important;
+  opacity: .96 !important;
+}
+
+#portfolio-grid > .project-card .project-caption,
+#portfolio-grid > .project-card .expand-project {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card.has-video .project-video-play {
+  width: 48px !important;
+  height: 34px !important;
+  border-radius: 9px !important;
+}
+
+/* Tablet: two Pinterest columns. */
+@media (max-width: 900px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    column-count: 2 !important;
+    column-gap: 12px !important;
+  }
+  #portfolio-grid > .project-card {
+    margin-bottom: 12px !important;
+  }
+}
+
+/* Mobile: retain two compact columns like a Pinterest feed. */
+@media (max-width: 560px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    column-count: 2 !important;
+    column-gap: 9px !important;
+  }
+  #portfolio-grid > .project-card {
+    margin-bottom: 9px !important;
+  }
+}
+
+@media (max-width: 360px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    column-count: 1 !important;
+  }
+}
+
+/* Clean image/video lightbox. The card metadata panel is intentionally omitted. */
+body.portfolio-page .project-modal .modal-panel {
+  width: 100vw !important;
+  height: 100vh !important;
+  max-width: none !important;
+  max-height: none !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  flex-direction: column !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+body.portfolio-page .project-modal .modal-image-wrap {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100vh !important;
+  min-height: 0 !important;
+  padding: 28px 18px !important;
+  overflow: hidden !important;
+  background: transparent !important;
+}
+
+body.portfolio-page .project-modal .modal-gallery-view {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-height: 100% !important;
+  min-height: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+}
+
+body.portfolio-page .project-modal .portfolio-gallery-item,
+body.portfolio-page .project-modal .portfolio-gallery-item.featured {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: visible !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+body.portfolio-page .project-modal .portfolio-gallery-item.featured img {
+  display: block !important;
+  width: auto !important;
+  height: auto !important;
+  max-width: min(94vw, 1500px) !important;
+  max-height: 88vh !important;
+  object-fit: contain !important;
+  background: transparent !important;
+}
+
+body.portfolio-page .project-modal .portfolio-gallery-item.featured.is-video {
+  width: min(92vw, 1500px) !important;
+  height: auto !important;
+  aspect-ratio: 16 / 9 !important;
+  max-height: 82vh !important;
+  background: #09070d !important;
+}
+
+body.portfolio-page .project-modal .portfolio-gallery-item.featured.is-video iframe {
+  width: 100% !important;
+  height: 100% !important;
+  border: 0 !important;
+}
+
+body.portfolio-page .project-modal .modal-copy {
+  display: none !important;
+}
+
+body.portfolio-page .project-modal .modal-close {
+  position: fixed !important;
+  top: 18px !important;
+  right: 20px !important;
+  z-index: 120 !important;
+  width: 40px !important;
+  height: 40px !important;
+  border: 1px solid rgba(255,255,255,.55) !important;
+  border-radius: 50% !important;
+  background: rgba(23,18,31,.78) !important;
+  color: #fff !important;
+  font-size: 27px !important;
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page .project-modal .modal-image-wrap {
+    padding: 20px 8px !important;
+  }
+  body.portfolio-page .project-modal .portfolio-gallery-item.featured img {
+    max-width: 96vw !important;
+    max-height: 82vh !important;
+  }
+  body.portfolio-page .project-modal .modal-close {
+    top: 10px !important;
+    right: 10px !important;
+  }
+}
+
+/* =========================================================
+   UPDATE #110 — PORTFOLIO HERO IMAGE FROM DATA CONFIG
+   Configure `heroImage` in data/portfolio-data.js.
+   An empty value keeps the existing purple gradient.
+========================================================= */
+.portfolio-page .portfolio-hero .hero-art.has-custom-image {
+  inset: 0 0 0 43% !important;
+  display: block !important;
+  opacity: 1 !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(23,18,31,.86) 0%,
+      rgba(23,18,31,.34) 30%,
+      rgba(23,18,31,.08) 72%,
+      rgba(23,18,31,.12) 100%
+    ),
+    var(--portfolio-hero-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.portfolio-page .portfolio-hero .hero-art.has-custom-image > span {
+  display: none !important;
+}
+
+@media (max-width: 560px) {
+  .portfolio-page .portfolio-hero .hero-art.has-custom-image {
+    inset: 0 0 0 32% !important;
+    opacity: .78 !important;
+    background-position: center center !important;
+  }
+}
+
+/* =========================================================
+   UPDATE #111 — FIVE-COLUMN PINTEREST GALLERY + HIDDEN METADATA
+   Data retains category/tags for filters; tiles show media only.
+========================================================= */
+
+/* Bring back the filter/sort toolbar removed for the image-only prototype. */
+body.portfolio-page .portfolio-toolbar,
+.portfolio-page .portfolio-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 14px 22px !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+}
+
+body.portfolio-page .filter-group,
+.portfolio-page .filter-group {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+body.portfolio-page .filter-buttons,
+.portfolio-page .filter-buttons {
+  display: flex !important;
+  align-items: center !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+}
+
+body.portfolio-page .sort-group,
+.portfolio-page .sort-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+  padding-left: 16px !important;
+  border-left: 1px solid rgba(199,186,203,.6) !important;
+}
+
+body.portfolio-page .filter-button,
+.portfolio-page .filter-button,
+body.portfolio-page .sort-group select,
+.portfolio-page .sort-group select {
+  min-height: 30px !important;
+  padding: 6px 13px !important;
+  border: 1px solid #76509a !important;
+  border-radius: 18px !important;
+  background: transparent !important;
+  color: #f5eaf5 !important;
+  font: 700 9px/1 'Poppins', sans-serif !important;
+  letter-spacing: .025em !important;
+}
+
+body.portfolio-page .filter-button.active,
+.portfolio-page .filter-button.active {
+  border-color: #f04db8 !important;
+  background: #f04db8 !important;
+  color: #fff !important;
+}
+
+body.portfolio-page .sort-group select,
+.portfolio-page .sort-group select {
+  min-width: 112px !important;
+  background: #f04db8 !important;
+  border-color: #f04db8 !important;
+  color: #fff !important;
+}
+
+body.portfolio-page .sort-group option,
+.portfolio-page .sort-group option {
+  color: #17121f !important;
+  background: #fff !important;
+}
+
+/* CSS columns provide true vertical masonry without fixed-height row gaps. */
+body.portfolio-page #portfolio-grid,
+.portfolio-page #portfolio-grid,
+#portfolio-grid {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  column-count: 5 !important;
+  column-gap: 12px !important;
+  column-fill: balance !important;
+  grid-template-columns: none !important;
+  grid-auto-flow: initial !important;
+  grid-auto-rows: initial !important;
+  gap: 0 !important;
+  margin: 0 0 24px !important;
+  padding: 0 !important;
+}
+
+#portfolio-grid > .project-card,
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card {
+  display: inline-block !important;
+  vertical-align: top !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 0 12px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  break-inside: avoid !important;
+  -webkit-column-break-inside: avoid !important;
+  page-break-inside: avoid !important;
+  grid-column: auto !important;
+  grid-row: auto !important;
+}
+
+#portfolio-grid > .project-card[hidden] {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card .project-link {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  outline-offset: 4px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  cursor: zoom-in !important;
+  line-height: 0 !important;
+}
+
+#portfolio-grid > .project-card .project-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+}
+
+#portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-video-thumbnail {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  background: transparent !important;
+  transition: opacity .18s ease, transform .18s ease !important;
+}
+
+#portfolio-grid > .project-card .project-link:hover img {
+  opacity: .94 !important;
+  transform: translateY(-1px) !important;
+}
+
+/* Hide per-project title, category badge, and expand affordance.
+   The metadata remains in data/portfolio-data.js for filtering/accessibility. */
+#portfolio-grid > .project-card .project-caption,
+#portfolio-grid > .project-card .category-tag,
+#portfolio-grid > .project-card .expand-project {
+  display: none !important;
+}
+
+#portfolio-grid > .project-card.has-video .project-video-play {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  z-index: 3 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 42px !important;
+  height: 30px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(240,30,30,.94) !important;
+  box-shadow: 0 3px 12px rgba(0,0,0,.24) !important;
+  transform: translate(-50%,-50%) !important;
+  pointer-events: none !important;
+}
+
+#portfolio-grid > .project-card.has-video .project-video-play svg {
+  width: 21px !important;
+  height: 21px !important;
+  fill: #fff !important;
+}
+
+/* Balanced responsive column counts and predictable gutters. */
+@media (max-width: 1100px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid { column-count: 4 !important; }
+}
+
+@media (max-width: 980px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid { column-count: 3 !important; column-gap: 12px !important; }
+}
+
+@media (max-width: 680px) {
+  body.portfolio-page .portfolio-toolbar,
+  .portfolio-page .portfolio-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  body.portfolio-page .filter-group,
+  .portfolio-page .filter-group { align-items: flex-start !important; }
+  body.portfolio-page .sort-group,
+  .portfolio-page .sort-group {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid { column-count: 2 !important; column-gap: 10px !important; }
+  #portfolio-grid > .project-card,
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card { margin-bottom: 10px !important; }
+}
+
+@media (max-width: 380px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid { column-count: 1 !important; }
+}
+
+/* =========================================================
+   UPDATE #112 — THREE-COLUMN PINTEREST GALLERY + DYNAMIC FILTERS
+   Three columns on desktop, consistent gutters, image-only tiles.
+========================================================= */
+body.portfolio-page .portfolio-toolbar,
+.portfolio-page .portfolio-toolbar {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 14px 24px !important;
+  margin: 0 0 18px !important;
+  padding: 0 !important;
+}
+
+body.portfolio-page .filter-group,
+.portfolio-page .filter-group {
+  display: flex !important;
+  align-items: center !important;
+  flex-direction: row !important;
+  flex-wrap: wrap !important;
+  gap: 12px !important;
+  min-width: 0 !important;
+}
+
+body.portfolio-page .filter-buttons,
+.portfolio-page .filter-buttons {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: flex-start !important;
+  flex-wrap: wrap !important;
+  gap: 8px !important;
+  min-width: 0 !important;
+}
+
+body.portfolio-page .filter-button,
+.portfolio-page .filter-button {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  min-height: 30px !important;
+  padding: 6px 13px !important;
+  border: 1px solid #76509a !important;
+  border-radius: 18px !important;
+  background: transparent !important;
+  color: #f5eaf5 !important;
+  font: 700 9px/1 'Poppins', sans-serif !important;
+  letter-spacing: .025em !important;
+  white-space: nowrap !important;
+  cursor: pointer !important;
+}
+
+body.portfolio-page .filter-button.active,
+.portfolio-page .filter-button.active {
+  border-color: #f04db8 !important;
+  background: #f04db8 !important;
+  color: #fff !important;
+}
+
+body.portfolio-page .sort-group,
+.portfolio-page .sort-group {
+  display: flex !important;
+  align-items: center !important;
+  gap: 10px !important;
+  margin-left: auto !important;
+  padding-left: 16px !important;
+  border-left: 1px solid rgba(199,186,203,.6) !important;
+}
+
+/* A stable three-column desktop gallery with independent vertical masonry flow. */
+body.portfolio-page #portfolio-grid,
+.portfolio-page #portfolio-grid,
+#portfolio-grid {
+  display: block !important;
+  position: relative !important;
+  width: 100% !important;
+  column-count: 3 !important;
+  column-gap: 16px !important;
+  column-fill: balance !important;
+  grid-template-columns: none !important;
+  grid-auto-flow: initial !important;
+  grid-auto-rows: initial !important;
+  gap: 0 !important;
+  margin: 0 0 26px !important;
+  padding: 0 !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card,
+#portfolio-grid > .project-card {
+  display: inline-block !important;
+  vertical-align: top !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  margin: 0 0 16px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+  overflow: visible !important;
+  break-inside: avoid !important;
+  -webkit-column-break-inside: avoid !important;
+  page-break-inside: avoid !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-link,
+.portfolio-page #portfolio-grid > .project-card .project-link,
+#portfolio-grid > .project-card .project-link {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  outline-offset: 4px !important;
+  background: transparent !important;
+  overflow: hidden !important;
+  cursor: zoom-in !important;
+  line-height: 0 !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-image,
+.portfolio-page #portfolio-grid > .project-card .project-image,
+#portfolio-grid > .project-card .project-image {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-height: 0 !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-image img,
+.portfolio-page #portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image img,
+body.portfolio-page #portfolio-grid > .project-card .project-image .project-cover-image,
+.portfolio-page #portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-cover-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  aspect-ratio: auto !important;
+  object-fit: contain !important;
+  object-position: center center !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  transition: opacity .18s ease !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-link:hover img,
+.portfolio-page #portfolio-grid > .project-card .project-link:hover img,
+#portfolio-grid > .project-card .project-link:hover img {
+  opacity: .94 !important;
+  transform: none !important;
+}
+
+/* Metadata stays in JS data for filtering; only its visual labels are hidden. */
+body.portfolio-page #portfolio-grid > .project-card .project-caption,
+.portfolio-page #portfolio-grid > .project-card .project-caption,
+#portfolio-grid > .project-card .project-caption,
+body.portfolio-page #portfolio-grid > .project-card .category-tag,
+.portfolio-page #portfolio-grid > .project-card .category-tag,
+#portfolio-grid > .project-card .category-tag,
+body.portfolio-page #portfolio-grid > .project-card .expand-project,
+.portfolio-page #portfolio-grid > .project-card .expand-project,
+#portfolio-grid > .project-card .expand-project {
+  display: none !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card.has-video .project-video-play,
+.portfolio-page #portfolio-grid > .project-card.has-video .project-video-play,
+#portfolio-grid > .project-card.has-video .project-video-play {
+  position: absolute !important;
+  left: 50% !important;
+  top: 50% !important;
+  z-index: 3 !important;
+  display: grid !important;
+  place-items: center !important;
+  width: 44px !important;
+  height: 32px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border-radius: 8px !important;
+  background: rgba(240,30,30,.94) !important;
+  transform: translate(-50%,-50%) !important;
+  pointer-events: none !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card.has-video .project-video-play svg,
+#portfolio-grid > .project-card.has-video .project-video-play svg {
+  width: 21px !important;
+  height: 21px !important;
+  fill: #fff !important;
+}
+
+/* Backdrop fills the viewport and is explicitly clickable. */
+body.portfolio-page .project-modal .modal-backdrop {
+  position: absolute !important;
+  inset: 0 !important;
+  z-index: 0 !important;
+  cursor: zoom-out !important;
+  pointer-events: auto !important;
+}
+body.portfolio-page .project-modal .modal-panel {
+  position: relative !important;
+  z-index: 1 !important;
+}
+
+@media (max-width: 900px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    column-count: 2 !important;
+    column-gap: 14px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page .portfolio-toolbar,
+  .portfolio-page .portfolio-toolbar {
+    align-items: flex-start !important;
+    flex-direction: column !important;
+    gap: 12px !important;
+  }
+  body.portfolio-page .filter-group,
+  .portfolio-page .filter-group {
+    align-items: flex-start !important;
+  }
+  body.portfolio-page .sort-group,
+  .portfolio-page .sort-group {
+    margin-left: 0 !important;
+    padding-left: 0 !important;
+    border-left: 0 !important;
+  }
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    column-count: 2 !important;
+    column-gap: 12px !important;
+  }
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card,
+  #portfolio-grid > .project-card {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media (max-width: 380px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid { column-count: 1 !important; }
+}
+
+/* =====================================================
+   UPDATE #113 — CONSISTENT PINTEREST TILE GUTTERS + OUTLINE
+   Adds equal outer breathing room and consistent gaps,
+   then gives every image tile the Sleeper Manz pink frame.
+===================================================== */
+body.portfolio-page #portfolio-grid,
+.portfolio-page #portfolio-grid,
+#portfolio-grid {
+  box-sizing: border-box !important;
+  padding: 14px !important;
+  column-gap: 14px !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card,
+#portfolio-grid > .project-card {
+  box-sizing: border-box !important;
+  margin: 0 0 14px !important;
+  border: 2px solid #F04DB8 !important;
+  border-radius: 5px !important;
+  overflow: hidden !important;
+  background: #17121F !important;
+  box-shadow: none !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-link,
+.portfolio-page #portfolio-grid > .project-card .project-link,
+#portfolio-grid > .project-card .project-link {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 3px !important;
+  overflow: hidden !important;
+  background: #17121F !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-image,
+.portfolio-page #portfolio-grid > .project-card .project-image,
+#portfolio-grid > .project-card .project-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  overflow: hidden !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: #17121F !important;
+  line-height: 0 !important;
+}
+
+body.portfolio-page #portfolio-grid > .project-card .project-image img,
+.portfolio-page #portfolio-grid > .project-card .project-image img,
+#portfolio-grid > .project-card .project-image img,
+body.portfolio-page #portfolio-grid > .project-card .project-image .project-cover-image,
+.portfolio-page #portfolio-grid > .project-card .project-image .project-cover-image,
+#portfolio-grid > .project-card .project-image .project-cover-image {
+  display: block !important;
+  width: 100% !important;
+  height: auto !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 100% !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  object-fit: contain !important;
+  object-position: center !important;
+}
+
+@media (max-width: 900px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    padding: 12px !important;
+    column-gap: 12px !important;
+  }
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card,
+  #portfolio-grid > .project-card {
+    margin-bottom: 12px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page #portfolio-grid,
+  .portfolio-page #portfolio-grid,
+  #portfolio-grid {
+    padding: 10px !important;
+    column-gap: 10px !important;
+  }
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card,
+  #portfolio-grid > .project-card {
+    margin-bottom: 10px !important;
+    border-width: 1.5px !important;
+  }
+}
+
+
+/* =====================================================
+   UPDATE #114 — CATEGORY-COLORED PORTFOLIO OUTLINES
+   Uses existing hidden project category/tag metadata.
+   No neon-pink outline is used for gallery tiles.
+===================================================== */
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card,
+#portfolio-grid > .project-card {
+  --project-outline: #77717f;
+  border: 2px solid var(--project-outline) !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+/* Video / Animation — YouTube red */
+body.portfolio-page #portfolio-grid > .project-card.border-video,
+.portfolio-page #portfolio-grid > .project-card.border-video,
+#portfolio-grid > .project-card.border-video {
+  --project-outline: #FF0033;
+}
+
+/* Experiments — green */
+body.portfolio-page #portfolio-grid > .project-card.border-experiments,
+.portfolio-page #portfolio-grid > .project-card.border-experiments,
+#portfolio-grid > .project-card.border-experiments {
+  --project-outline: #38A879;
+}
+
+/* Game Art — blue */
+body.portfolio-page #portfolio-grid > .project-card.border-game-art,
+.portfolio-page #portfolio-grid > .project-card.border-game-art,
+#portfolio-grid > .project-card.border-game-art {
+  --project-outline: #478FE8;
+}
+
+/* Illustration — purple */
+body.portfolio-page #portfolio-grid > .project-card.border-illustration,
+.portfolio-page #portfolio-grid > .project-card.border-illustration,
+#portfolio-grid > .project-card.border-illustration {
+  --project-outline: #9B72D8;
+}
+
+/* Uncategorized items use a quiet neutral outline instead of brand pink. */
+body.portfolio-page #portfolio-grid > .project-card.border-uncategorized,
+.portfolio-page #portfolio-grid > .project-card.border-uncategorized,
+#portfolio-grid > .project-card.border-uncategorized {
+  --project-outline: #77717f;
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card,
+  #portfolio-grid > .project-card {
+    border-width: 1.5px !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #115 — CLEAN CLOSE CONTROL + OUTSIDE-AREA CLOSING
+   The close button is fully opaque so artwork colours do not
+   bleed through it. Empty space around the media closes modal.
+========================================================= */
+body.portfolio-page .project-modal .modal-close {
+  appearance: none !important;
+  -webkit-appearance: none !important;
+  display: grid !important;
+  place-items: center !important;
+  box-sizing: border-box !important;
+  padding: 0 !important;
+  border: 1px solid rgba(245,234,245,.48) !important;
+  border-radius: 50% !important;
+  background: #17121F !important;
+  background-image: none !important;
+  color: #F5EAF5 !important;
+  font-family: Arial, sans-serif !important;
+  font-size: 25px !important;
+  font-weight: 400 !important;
+  line-height: 1 !important;
+  text-align: center !important;
+  text-shadow: none !important;
+  box-shadow: 0 4px 16px rgba(0,0,0,.42) !important;
+  filter: none !important;
+  mix-blend-mode: normal !important;
+  opacity: 1 !important;
+  cursor: pointer !important;
+}
+body.portfolio-page .project-modal .modal-close:hover {
+  background: #302039 !important;
+  border-color: rgba(245,234,245,.8) !important;
+  color: #FFFFFF !important;
+}
+body.portfolio-page .project-modal .modal-close:focus-visible {
+  outline: 2px solid #9B72D8 !important;
+  outline-offset: 3px !important;
+}
+
+
+/* =====================================================
+   UPDATE #116 — CUSTOM CLOSE ICON + SLIGHTLY STRONGER IMAGE OUTLINE
+   Uses the user-supplied close-btn.svg asset.
+===================================================== */
+body.portfolio-page .project-modal .modal-close {
+  width: 42px !important;
+  height: 42px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  border-radius: 0 !important;
+  background-color: transparent !important;
+  background-image: url("../assets/images/ui/close-btn.svg") !important;
+  background-repeat: no-repeat !important;
+  background-position: center !important;
+  background-size: 40px 40px !important;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+  font-size: 0 !important;
+  line-height: 0 !important;
+  text-indent: -9999px !important;
+  box-shadow: none !important;
+  filter: none !important;
+}
+body.portfolio-page .project-modal .modal-close:hover {
+  background-color: transparent !important;
+  border: 0 !important;
+  opacity: .86 !important;
+  transform: scale(1.04);
+}
+body.portfolio-page .project-modal .modal-close:focus-visible {
+  outline: 2px solid #9B72D8 !important;
+  outline-offset: 4px !important;
+}
+
+/* Slightly heavier category-coloured tile border. */
+body.portfolio-page #portfolio-grid > .project-card,
+.portfolio-page #portfolio-grid > .project-card,
+#portfolio-grid > .project-card {
+  border-width: 2.5px !important;
+}
+@media (max-width: 560px) {
+  body.portfolio-page #portfolio-grid > .project-card,
+  .portfolio-page #portfolio-grid > .project-card,
+  #portfolio-grid > .project-card {
+    border-width: 2px !important;
+  }
+  body.portfolio-page .project-modal .modal-close {
+    width: 40px !important;
+    height: 40px !important;
+    background-size: 38px 38px !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #117 — STICKY FOOTER FOR SHORT VIEWPORT CONTENT
+   Keep the shared footer at the bottom of the viewport when
+   the page content is shorter than the available screen.
+   Normal document flow is preserved when content is taller.
+========================================================= */
+html {
+  min-height: 100%;
+}
+
+body.portfolio-page {
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+body.portfolio-page > header {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+}
+
+body.portfolio-page > main {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  min-height: 0;
+}
+
+body.portfolio-page > footer {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}
+
+
+/* =========================================================
+   UPDATE #119 — RESTORE PORTFOLIO HERO REFERENCE COMPOSITION
+   Use the configured artwork across the hero canvas, with a
+   strong left fade for readable copy and a shorter section.
+========================================================= */
+.portfolio-page .portfolio-hero {
+  min-height: 190px !important;
+  padding-top: 30px !important;
+  padding-bottom: 30px !important;
+  background-color: #17121F !important;
+}
+
+.portfolio-page .portfolio-hero .hero-copy {
+  position: relative !important;
+  z-index: 2 !important;
+}
+
+.portfolio-page .portfolio-hero .hero-art.has-custom-image {
+  position: absolute !important;
+  inset: 0 !important;
+  display: block !important;
+  z-index: 0 !important;
+  opacity: 1 !important;
+  background-image:
+    linear-gradient(
+      90deg,
+      rgba(23,18,31,.98) 0%,
+      rgba(23,18,31,.91) 22%,
+      rgba(23,18,31,.68) 43%,
+      rgba(23,18,31,.27) 68%,
+      rgba(23,18,31,.08) 100%
+    ),
+    var(--portfolio-hero-image) !important;
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+.portfolio-page .portfolio-hero .hero-art.has-custom-image > span {
+  display: none !important;
+}
+
+@media (max-width: 760px) {
+  .portfolio-page .portfolio-hero {
+    min-height: 185px !important;
+    padding-top: 26px !important;
+    padding-bottom: 26px !important;
+  }
+
+  .portfolio-page .portfolio-hero .hero-art.has-custom-image {
+    inset: 0 !important;
+    background-position: 63% center !important;
+    background-image:
+      linear-gradient(
+        90deg,
+        rgba(23,18,31,.98) 0%,
+        rgba(23,18,31,.88) 36%,
+        rgba(23,18,31,.50) 68%,
+        rgba(23,18,31,.20) 100%
+      ),
+      var(--portfolio-hero-image) !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #120 — GLASS HEADER OVER PORTFOLIO HERO
+   The header overlays the hero so its translucent blur can
+   reveal the artwork underneath, matching the Services ref.
+========================================================= */
+body.portfolio-page > header,
+body.portfolio-page > header.site-header {
+  position: absolute !important;
+  top: 0 !important;
+  left: 0 !important;
+  right: 0 !important;
+  z-index: 100 !important;
+  display: block !important;
+  width: 100% !important;
+  height: 82px !important;
+  min-height: 82px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  background: rgba(23, 18, 31, .34) !important;
+  background-color: rgba(23, 18, 31, .34) !important;
+  -webkit-backdrop-filter: blur(20px) saturate(145%) !important;
+  backdrop-filter: blur(20px) saturate(145%) !important;
+  border: 0 !important;
+  border-bottom: 1px solid rgba(245, 234, 245, .16) !important;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, .08) !important;
+}
+
+body.portfolio-page > header > .wrap.nav,
+body.portfolio-page > header > .nav,
+body.portfolio-page > header .wrap.nav {
+  width: min(1200px, calc(100% - 48px)) !important;
+  max-width: 1200px !important;
+  height: 100% !important;
+  min-height: 0 !important;
+  margin: 0 auto !important;
+  padding: 0 !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  background: transparent !important;
+}
+
+body.portfolio-page > main .portfolio-hero {
+  min-height: 265px !important;
+  padding-top: 84px !important;
+  padding-bottom: 34px !important;
+}
+
+@media (max-width: 760px) {
+  body.portfolio-page > header,
+  body.portfolio-page > header.site-header {
+    height: 68px !important;
+    min-height: 68px !important;
+  }
+
+  body.portfolio-page > header > .wrap.nav,
+  body.portfolio-page > header > .nav,
+  body.portfolio-page > header .wrap.nav {
+    width: calc(100% - 32px) !important;
+  }
+
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 245px !important;
+    padding-top: 104px !important;
+    padding-bottom: 28px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 235px !important;
+    padding-top: 104px !important;
+    padding-bottom: 25px !important;
+  }
+}
+
+/* UPDATE #122 — More breathing room below the glass header.
+   Increase hero height slightly and move the copy/artwork down together. */
+body.portfolio-page > main .portfolio-hero {
+  min-height: 289px !important;
+  padding-top: 108px !important;
+  padding-bottom: 36px !important;
+}
+
+@media (max-width: 760px) {
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 260px !important;
+    padding-top: 118px !important;
+    padding-bottom: 30px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 250px !important;
+    padding-top: 116px !important;
+    padding-bottom: 27px !important;
+  }
+}
+
+/* =========================================================
+   UPDATE #123 — UNIFIED HERO DIMENSIONS (PORTFOLIO + SERVICES)
+   Shared canvas sizing for 2400x1000 (12:5) source artwork.
+   Keep content safely below the 82px glass header.
+========================================================= */
+body.portfolio-page > main .portfolio-hero {
+  box-sizing: border-box !important;
+  min-height: 320px !important;
+  padding-top: 124px !important;
+  padding-bottom: 36px !important;
+}
+
+body.portfolio-page .portfolio-hero .hero-art.has-custom-image {
+  background-size: cover !important;
+  background-position: center center !important;
+  background-repeat: no-repeat !important;
+}
+
+@media (max-width: 760px) {
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 286px !important;
+    padding-top: 104px !important;
+    padding-bottom: 28px !important;
+  }
+}
+
+@media (max-width: 560px) {
+  body.portfolio-page > main .portfolio-hero {
+    min-height: 260px !important;
+    padding-top: 96px !important;
+    padding-bottom: 24px !important;
+  }
+}
+
+
+/* =========================================================
+   UPDATE #130 — REMOVE BOTTOM GAP + KEEP FOOTERS AT VIEWPORT EDGE
+   Shared by Portfolio and Services through body.portfolio-page.
+========================================================= */
+html { min-height: 100%; }
+
+body.portfolio-page {
+  box-sizing: border-box !important;
+  min-height: 100vh !important;
+  min-height: 100svh !important;
+  min-height: 100dvh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  padding-bottom: 0 !important;
+}
+
+body.portfolio-page > header {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+}
+
+body.portfolio-page > main {
+  flex: 1 0 auto !important;
+  width: 100% !important;
+  min-height: 0 !important;
+}
+
+body.portfolio-page > footer {
+  flex: 0 0 auto !important;
+  width: 100% !important;
+  margin-top: auto !important;
+}

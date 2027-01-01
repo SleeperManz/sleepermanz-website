@@ -1,0 +1,666 @@
+/* Sleeper Manz Contact page */
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body.contact-page {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 100% 50%, rgba(240,77,184,.12), transparent 28%),
+    radial-gradient(ellipse at 0% 100%, rgba(166,107,255,.10), transparent 24%),
+    #17121f;
+  color: #f5eaf5;
+  font-family: 'Poppins', sans-serif;
+}
+.contact-main { padding: 0 0 42px; }
+.contact-layout {
+  width: min(1128px, calc(100% - 48px));
+  min-height: 520px;
+  margin: 0 auto;
+  padding: 42px 0;
+  display: grid;
+  grid-template-columns: minmax(0, .88fr) minmax(0, 1.12fr);
+  align-items: stretch;
+  gap: 42px;
+}
+.contact-intro {
+  padding: 2px 36px 0 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+.contact-eyebrow {
+  margin: 0 0 8px;
+  color: #f5eaf5;
+  font: 500 15px/1.2 'Poppins', sans-serif;
+  letter-spacing: .06em;
+}
+.contact-eyebrow span { color: #f04db8; font-weight: 800; }
+.contact-intro h1 {
+  margin: 0;
+  color: #f5eaf5;
+  font: 800 clamp(42px, 4.1vw, 58px)/.98 'IBM Plex Sans Condensed', sans-serif;
+  letter-spacing: .005em;
+}
+.contact-intro h1 em { color: #f04db8; font-style: normal; }
+.contact-description {
+  margin: 18px 0 18px;
+  color: #e2d8e6;
+  font-size: 13px;
+  line-height: 1.65;
+}
+.social-links { display: flex; flex-wrap: wrap; gap: 15px; align-items: center; }
+.social-links span {
+  width: 36px; height: 36px;
+  display: inline-flex; align-items: center; justify-content: center;
+  border: 1px solid rgba(240,77,184,.85);
+  border-radius: 4px;
+  color: #f5eaf5;
+  text-decoration: none;
+  transition: background .18s ease, transform .18s ease, color .18s ease;
+}
+
+.social-links svg { width: 20px; height: 20px; fill: currentColor; }
+.contact-form-panel {
+  min-width: 0;
+  padding: 18px 0 0 42px;
+  border-left: 1px solid rgba(166,107,255,.38);
+}
+.contact-form-panel h2 {
+  margin: 0 0 4px;
+  color: #f5eaf5;
+  font: 800 27px/1.1 'IBM Plex Sans Condensed', sans-serif;
+  letter-spacing: .025em;
+}
+.form-intro { margin: 0 0 14px; color: #cbbfd1; font-size: 13px; }
+#contact-form { display: flex; flex-direction: column; gap: 12px; }
+#contact-form input,
+#contact-form textarea {
+  width: 100%;
+  border: 1px solid rgba(240,77,184,.9);
+  border-radius: 4px;
+  outline: none;
+  background: rgba(42,29,49,.72);
+  color: #f5eaf5;
+  font: 400 13px/1.5 'Poppins', sans-serif;
+  padding: 11px 13px;
+  transition: border-color .18s ease, box-shadow .18s ease, background .18s ease;
+}
+#contact-form input { height: 42px; }
+#contact-form textarea { min-height: 180px; resize: vertical; }
+#contact-form input::placeholder,
+#contact-form textarea::placeholder { color: #76677f; opacity: 1; }
+#contact-form input:focus,
+#contact-form textarea:focus {
+  border-color: #ff75d0;
+  background: rgba(42,29,49,.95);
+  box-shadow: 0 0 0 3px rgba(240,77,184,.12);
+}
+.send-message {
+  width: 100%;
+  min-height: 50px;
+  margin-top: 2px;
+  padding: 10px 20px;
+  display: flex; align-items: center; justify-content: center; gap: 18px;
+  border: 0; border-radius: 4px;
+  background: #f04db8; color: #24172b;
+  cursor: pointer;
+  font: 800 19px/1 'IBM Plex Sans Condensed', sans-serif;
+  transition: filter .18s ease, transform .18s ease;
+}
+.send-message:hover { filter: brightness(1.08); transform: translateY(-1px); }
+.send-message span { font: 400 28px/1 'Poppins', sans-serif; }
+.form-note { margin: -3px 0 0; color: #8f8298; font-size: 10px; line-height: 1.5; }
+.visually-hidden {
+  position: absolute !important; width: 1px !important; height: 1px !important;
+  padding: 0 !important; margin: -1px !important; overflow: hidden !important;
+  clip: rect(0,0,0,0) !important; white-space: nowrap !important; border: 0 !important;
+}
+@media (max-width: 760px) {
+  .contact-layout {
+    width: calc(100% - 36px);
+    min-height: 0;
+    padding: 34px 0 28px;
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .contact-intro { padding: 0; }
+  .contact-intro h1 { font-size: clamp(42px, 8vw, 54px); }
+  .contact-form-panel { padding: 26px 0 0; border-left: 0; border-top: 1px solid rgba(166,107,255,.38); }
+}
+@media (max-width: 560px) {
+  .contact-layout { width: calc(100% - 28px); padding-top: 28px; }
+  .contact-intro h1 { font-size: 42px; }
+  .contact-description br { display: none; }
+  .social-links { gap: 10px; }
+  .contact-form-panel h2 { font-size: 24px; }
+  #contact-form textarea { min-height: 150px; }
+  .send-message { min-height: 48px; font-size: 17px; }
+}
+
+
+/* UPDATE #55 — contact background bubbles + footer viewport cleanup */
+body.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  overflow-x: hidden;
+}
+.contact-bg-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.contact-bg-bubbles .bubble {
+  position: absolute;
+  display: block;
+  width: 180px;
+  height: 180px;
+  border-radius: 50%;
+  opacity: .15;
+  filter: blur(22px);
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(240,77,184,.72) 0%,
+      rgba(240,77,184,.38) 34%,
+      rgba(166,107,255,.20) 58%,
+      rgba(166,107,255,0) 78%);
+}
+.contact-bg-bubbles .bubble-1 {
+  width: 230px; height: 230px;
+  top: 3%; left: 2%;
+}
+.contact-bg-bubbles .bubble-2 {
+  width: 250px; height: 250px;
+  top: -7%; right: 24%;
+  opacity: .12;
+}
+.contact-bg-bubbles .bubble-3 {
+  width: 290px; height: 290px;
+  bottom: 24%; left: 14%;
+  opacity: .11;
+}
+.contact-bg-bubbles .bubble-4 {
+  width: 260px; height: 260px;
+  bottom: 16%; right: -3%;
+  opacity: .12;
+}
+.contact-page > header,
+.contact-page > .contact-main,
+.contact-page > footer {
+  position: relative;
+  z-index: 1;
+}
+.contact-main {
+  flex: 1 0 auto;
+  padding-bottom: 0 !important;
+}
+.contact-page > footer {
+  margin-top: auto !important;
+}
+@media (max-width: 760px) {
+  .contact-bg-bubbles .bubble-1 { width: 150px; height: 150px; }
+  .contact-bg-bubbles .bubble-2 { width: 170px; height: 170px; }
+  .contact-bg-bubbles .bubble-3 { width: 190px; height: 190px; }
+  .contact-bg-bubbles .bubble-4 { width: 180px; height: 180px; }
+}
+
+
+/* UPDATE #55 — remove the trailing page gap and turn outline circles into soft light bubbles. */
+html, body.contact-page {
+  min-height: 100%;
+}
+body.contact-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  isolation: isolate;
+  overflow-x: hidden;
+  background: #17121f !important;
+}
+body.contact-page::before {
+  content: "";
+  position: fixed;
+  inset: -8vh -6vw;
+  z-index: 0;
+  pointer-events: none;
+  opacity: .46;
+  background:
+    radial-gradient(circle at 9% 12%, rgba(240,77,184,.18) 0, rgba(240,77,184,.09) 5%, transparent 12%),
+    radial-gradient(circle at 69% 8%, rgba(166,107,255,.17) 0, rgba(166,107,255,.08) 6%, transparent 13%),
+    radial-gradient(circle at 24% 66%, rgba(240,77,184,.14) 0, rgba(240,77,184,.07) 7%, transparent 14%),
+    radial-gradient(circle at 92% 72%, rgba(166,107,255,.16) 0, rgba(166,107,255,.07) 7%, transparent 15%);
+  filter: blur(22px);
+  transform: translateZ(0);
+}
+body.contact-page > header,
+body.contact-page > main,
+body.contact-page > footer {
+  position: relative;
+  z-index: 1;
+}
+body.contact-page > header { flex: 0 0 auto; }
+body.contact-page > .contact-main {
+  flex: 1 0 auto;
+  width: 100%;
+  padding: 0 !important;
+}
+body.contact-page .contact-layout {
+  min-height: 0;
+  padding-top: 42px;
+  padding-bottom: 42px;
+}
+body.contact-page > footer {
+  flex: 0 0 auto;
+  margin-top: auto !important;
+  padding-bottom: 20px !important;
+}
+@media (max-width: 760px) {
+  body.contact-page .contact-layout {
+    padding-top: 34px;
+    padding-bottom: 30px;
+  }
+}
+@media (max-width: 560px) {
+  body.contact-page .contact-layout {
+    padding-top: 28px;
+    padding-bottom: 26px;
+  }
+}
+
+
+/* UPDATE #56 — slow floating motion for the ambient light bubbles. */
+body.contact-page::before {
+  animation: contact-bubble-float 24s ease-in-out infinite alternate;
+  will-change: transform;
+}
+
+@keyframes contact-bubble-float {
+  0% {
+    transform: translate3d(0, -12px, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, 10px, 0) scale(1.025);
+  }
+  100% {
+    transform: translate3d(0, -8px, 0) scale(1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body.contact-page::before {
+    animation: none;
+    transform: none;
+  }
+}
+
+
+/* UPDATE #57 — make each light bubble visible and independently buoyant. */
+.contact-bg-bubbles {
+  z-index: 0;
+}
+.contact-bg-bubbles .bubble {
+  opacity: .24;
+  filter: blur(15px);
+  background:
+    radial-gradient(ellipse at 42% 38%,
+      rgba(255,112,211,.78) 0%,
+      rgba(240,77,184,.48) 24%,
+      rgba(194,91,221,.27) 46%,
+      rgba(166,107,255,.12) 64%,
+      rgba(166,107,255,0) 78%);
+  will-change: transform, opacity;
+  animation: contact-bubble-drift 17s ease-in-out infinite;
+}
+.contact-bg-bubbles .bubble-1 {
+  opacity: .27;
+  animation-duration: 18s;
+  animation-delay: -4s;
+}
+.contact-bg-bubbles .bubble-2 {
+  opacity: .23;
+  background:
+    radial-gradient(ellipse at 58% 42%,
+      rgba(174,126,255,.72) 0%,
+      rgba(166,107,255,.43) 26%,
+      rgba(202,93,218,.23) 48%,
+      rgba(240,77,184,.10) 65%,
+      rgba(166,107,255,0) 79%);
+  animation-duration: 23s;
+  animation-delay: -11s;
+}
+.contact-bg-bubbles .bubble-3 {
+  opacity: .25;
+  animation-duration: 21s;
+  animation-delay: -8s;
+}
+.contact-bg-bubbles .bubble-4 {
+  opacity: .24;
+  background:
+    radial-gradient(ellipse at 48% 48%,
+      rgba(178,126,255,.75) 0%,
+      rgba(166,107,255,.43) 25%,
+      rgba(204,91,221,.24) 48%,
+      rgba(240,77,184,.10) 66%,
+      rgba(166,107,255,0) 80%);
+  animation-duration: 25s;
+  animation-delay: -15s;
+}
+
+@keyframes contact-bubble-drift {
+  0%, 100% {
+    transform: translate3d(0, 24px, 0) scale(.94);
+  }
+  25% {
+    transform: translate3d(12px, -8px, 0) scale(1.02);
+  }
+  50% {
+    transform: translate3d(-7px, -42px, 0) scale(1.08);
+  }
+  75% {
+    transform: translate3d(-13px, -10px, 0) scale(1.01);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-bg-bubbles .bubble {
+    animation: none;
+    transform: none;
+  }
+}
+
+
+/* UPDATE #58 — recreate the reference's outlined, softly illuminated floating bubbles. */
+.contact-bg-bubbles {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+.contact-bg-bubbles .bubble {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  border: 3px solid rgba(240, 50, 151, .78);
+  opacity: .78;
+  filter: none;
+  background:
+    radial-gradient(circle at 48% 48%,
+      rgba(240,77,184,.15) 0%,
+      rgba(240,77,184,.09) 34%,
+      rgba(166,107,255,.055) 58%,
+      rgba(166,107,255,0) 76%);
+  box-shadow:
+    inset 0 0 34px rgba(240,77,184,.045),
+    0 0 22px rgba(240,77,184,.055);
+  will-change: transform;
+  animation: contact-ring-float 11s ease-in-out infinite;
+}
+.contact-bg-bubbles .bubble-1 {
+  width: 166px; height: 166px;
+  top: 2%; left: 1.5%;
+  animation-duration: 10s; animation-delay: -2s;
+}
+.contact-bg-bubbles .bubble-2 {
+  width: 112px; height: 112px;
+  top: -1%; left: 49%;
+  border-color: rgba(240,50,151,.72);
+  background: radial-gradient(circle, rgba(166,107,255,.09), transparent 72%);
+  animation-duration: 12s; animation-delay: -7s;
+}
+.contact-bg-bubbles .bubble-3 {
+  width: 198px; height: 198px;
+  top: 4%; right: -.5%;
+  animation-duration: 13s; animation-delay: -5s;
+}
+.contact-bg-bubbles .bubble-4 {
+  width: 454px; height: 454px;
+  top: 19%; left: 4.2%;
+  background:
+    radial-gradient(circle at 52% 54%,
+      rgba(240,77,184,.19) 0%,
+      rgba(240,77,184,.11) 30%,
+      rgba(166,107,255,.055) 54%,
+      rgba(166,107,255,0) 75%);
+  animation-duration: 14s; animation-delay: -9s;
+}
+.contact-bg-bubbles .bubble-5 {
+  width: 358px; height: 358px;
+  top: 25%; left: 44%;
+  border-color: rgba(240,50,151,.7);
+  background:
+    radial-gradient(circle at 48% 50%,
+      rgba(166,107,255,.13) 0%,
+      rgba(240,77,184,.08) 36%,
+      rgba(166,107,255,0) 74%);
+  animation-duration: 12s; animation-delay: -4s;
+}
+.contact-bg-bubbles .bubble-6 {
+  width: 122px; height: 122px;
+  top: 16%; right: 17.5%;
+  animation-duration: 9s; animation-delay: -6s;
+}
+.contact-bg-bubbles .bubble-7 {
+  width: 356px; height: 356px;
+  bottom: 8%; right: -1.5%;
+  background:
+    radial-gradient(circle at 55% 55%,
+      rgba(166,107,255,.16) 0%,
+      rgba(166,107,255,.08) 38%,
+      rgba(240,77,184,.045) 58%,
+      rgba(166,107,255,0) 76%);
+  animation-duration: 15s; animation-delay: -11s;
+}
+@keyframes contact-ring-float {
+  0%, 100% { transform: translate3d(0, 18px, 0) scale(.985); }
+  50% { transform: translate3d(0, -24px, 0) scale(1.025); }
+}
+@media (max-width: 760px) {
+  .contact-bg-bubbles .bubble-1 { width: 105px; height: 105px; }
+  .contact-bg-bubbles .bubble-2 { width: 74px; height: 74px; left: 56%; }
+  .contact-bg-bubbles .bubble-3 { width: 125px; height: 125px; }
+  .contact-bg-bubbles .bubble-4 { width: 240px; height: 240px; left: -5%; top: 28%; }
+  .contact-bg-bubbles .bubble-5 { width: 205px; height: 205px; left: 42%; top: 38%; }
+  .contact-bg-bubbles .bubble-6 { width: 84px; height: 84px; right: 8%; }
+  .contact-bg-bubbles .bubble-7 { width: 220px; height: 220px; right: -12%; bottom: 8%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .contact-bg-bubbles .bubble { animation: none; transform: none; }
+}
+
+
+/* UPDATE #59 — purple-only bubbles with no visible outlines or borders. */
+.contact-bg-bubbles .bubble {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  opacity: .68;
+  background:
+    radial-gradient(circle at 42% 38%,
+      rgba(190,145,255,.26) 0%,
+      rgba(166,107,255,.20) 24%,
+      rgba(137,91,210,.13) 48%,
+      rgba(110,72,175,.065) 66%,
+      rgba(110,72,175,0) 80%) !important;
+  filter: blur(1px);
+}
+.contact-bg-bubbles .bubble-2,
+.contact-bg-bubbles .bubble-5 {
+  background:
+    radial-gradient(circle at 52% 45%,
+      rgba(202,168,255,.24) 0%,
+      rgba(166,107,255,.17) 32%,
+      rgba(124,83,190,.08) 60%,
+      rgba(124,83,190,0) 80%) !important;
+}
+.contact-bg-bubbles .bubble-4,
+.contact-bg-bubbles .bubble-7 {
+  background:
+    radial-gradient(circle at 50% 52%,
+      rgba(181,137,255,.25) 0%,
+      rgba(154,111,232,.17) 35%,
+      rgba(122,86,188,.09) 58%,
+      rgba(122,86,188,0) 80%) !important;
+}
+
+
+/* UPDATE #60 — bubble gradient follows the supplied color swatch:
+   center = Sleeper Manz pink (#F14EB9), outer edge = page background
+   at 0% opacity, fading fully to transparent. */
+.contact-bg-bubbles .bubble {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  opacity: 1;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.34) 0%,
+      rgba(241,78,185,.24) 24%,
+      rgba(241,78,185,.12) 48%,
+      rgba(23,18,31,0) 76%) !important;
+  filter: blur(2px);
+}
+.contact-bg-bubbles .bubble-2,
+.contact-bg-bubbles .bubble-5 {
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.30) 0%,
+      rgba(241,78,185,.20) 28%,
+      rgba(241,78,185,.09) 52%,
+      rgba(23,18,31,0) 78%) !important;
+}
+.contact-bg-bubbles .bubble-4,
+.contact-bg-bubbles .bubble-7 {
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.32) 0%,
+      rgba(241,78,185,.21) 30%,
+      rgba(241,78,185,.10) 54%,
+      rgba(23,18,31,0) 80%) !important;
+}
+
+
+/* UPDATE #61 — soften the bubble perimeter so it dissolves into the page. */
+.contact-bg-bubbles .bubble {
+  border: 0 !important;
+  outline: 0 !important;
+  box-shadow: none !important;
+  opacity: .9;
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.25) 0%,
+      rgba(241,78,185,.19) 22%,
+      rgba(241,78,185,.11) 42%,
+      rgba(241,78,185,.055) 61%,
+      rgba(241,78,185,.018) 78%,
+      rgba(241,78,185,0) 100%) !important;
+  filter: blur(20px);
+}
+.contact-bg-bubbles .bubble-2,
+.contact-bg-bubbles .bubble-5 {
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.22) 0%,
+      rgba(241,78,185,.16) 24%,
+      rgba(241,78,185,.085) 46%,
+      rgba(241,78,185,.035) 68%,
+      rgba(241,78,185,0) 100%) !important;
+}
+.contact-bg-bubbles .bubble-4,
+.contact-bg-bubbles .bubble-7 {
+  background:
+    radial-gradient(circle at 50% 50%,
+      rgba(241,78,185,.24) 0%,
+      rgba(241,78,185,.17) 26%,
+      rgba(241,78,185,.09) 48%,
+      rgba(241,78,185,.035) 70%,
+      rgba(241,78,185,0) 100%) !important;
+}
+
+
+/* UPDATE #62 — match Home contact icon artwork and intro frame proportions. */
+.contact-intro {
+  width: min(100%, 356px);
+  min-height: 340px;
+  padding: 8px 4px 0;
+  border-left: 4px solid #FFB900;
+  border-right: 4px solid #FFB900;
+}
+.contact-intro .social-links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 15px;
+}
+.contact-intro .social-links a {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(240,77,184,.85);
+  border-radius: 4px;
+  background: transparent;
+  padding: 7px;
+  transition: background .18s ease, transform .18s ease;
+}
+.contact-intro .social-links a:hover {
+  background: rgba(240,77,184,.12);
+  transform: translateY(-2px);
+}
+.contact-intro .social-links a img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+@media (max-width: 760px) {
+  .contact-intro {
+    width: min(100%, 356px);
+    min-height: 0;
+    padding: 8px 4px 18px;
+    border-left-width: 3px;
+    border-right-width: 3px;
+  }
+}
+@media (max-width: 420px) {
+  .contact-intro .social-links { gap: 10px; }
+  .contact-intro .social-links a { width: 34px; height: 34px; }
+}
+
+
+/* UPDATE #63 — sizing reference only: no visible vertical guide lines. */
+.contact-intro {
+  width: min(100%, 356px);
+  min-height: 0;
+  padding: 2px 0 0;
+  border: 0 !important;
+}
+@media (max-width: 760px) {
+  .contact-intro {
+    width: min(100%, 356px);
+    min-height: 0;
+    padding: 0;
+    border: 0 !important;
+  }
+}
+
+
+/* UPDATE #121 — reserve room for the shared glass header overlay. */
+body.contact-page .contact-layout {
+  padding-top:124px !important;
+}
+@media (max-width:760px) {
+  body.contact-page .contact-layout {
+    padding-top:100px !important;
+  }
+}
+@media (max-width:560px) {
+  body.contact-page .contact-layout {
+    padding-top:92px !important;
+  }
+}
